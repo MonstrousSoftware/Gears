@@ -1,7 +1,6 @@
 package com.monstrous.gears;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
@@ -18,7 +17,7 @@ import net.mgsx.gltf.scene3d.scene.SceneSkybox;
 import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 
 /** First screen of the application. Displayed after the application is created. */
-public class FirstScreen extends ScreenAdapter {
+public class GameScreen extends ScreenAdapter {
     private SceneManager sceneManager;
     private SceneAsset sceneAsset;
     private Scene scene;
@@ -43,7 +42,7 @@ public class FirstScreen extends ScreenAdapter {
 
         // setup camera
         camera = new PerspectiveCamera(60f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        float d = 1200f;
+        float d = 100f;
         camera.near = d / 1000f;
         camera.far = d * 4;
         sceneManager.setCamera(camera);
@@ -88,9 +87,9 @@ public class FirstScreen extends ScreenAdapter {
         time += deltaTime;
 
         // animate camera
-//        camera.position.setFromSpherical(MathUtils.PI / 4, time * .3f).scl(.02f);
-//        camera.up.set(Vector3.Y);
-//        camera.lookAt(Vector3.Zero);
+        camera.position.setFromSpherical(MathUtils.PI / 4, time * .3f).scl(10f);
+        camera.up.set(Vector3.Y);
+        camera.lookAt(Vector3.Zero);
         camera.update();
 
         // render
