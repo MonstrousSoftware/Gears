@@ -31,6 +31,7 @@ public class GameScreen extends ScreenAdapter {
     private World world;
     private Array<Rotator> rotators;
     private Array<Slider> sliders;
+    private Array<ConnectingRod> connectors;
     static public final int shadowMapSize = 4096;
 
     @Override
@@ -40,7 +41,8 @@ public class GameScreen extends ScreenAdapter {
         world = new World("models/gears.gltf");
         rotators = new Array<>();
         sliders = new Array<>();
-        Populator.populate(world, rotators, sliders);
+        connectors = new Array<>();
+        Populator.populate(world, rotators, sliders, connectors);
         sceneManager = new SceneManager();
 
         // setup camera
@@ -105,6 +107,9 @@ public class GameScreen extends ScreenAdapter {
         }
         for(Slider s : sliders){
             s.update(deltaTime);
+        }
+        for(ConnectingRod c : connectors){
+            c.update(deltaTime);
         }
     }
 

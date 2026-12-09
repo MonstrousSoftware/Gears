@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 public class Populator {
     public static float GEAR_DY = 0.3f; // distance between 2 gears on a spindle
 
-    public static void populate(World world, Array<Rotator> rotators, Array<Slider> sliders) {
+    public static void populate(World world, Array<Rotator> rotators, Array<Slider> sliders, Array<ConnectingRod> connectors) {
         world.clear();
         rotators.clear();
         world.spawnObject("arena", new Vector3(0,0,0));
@@ -29,6 +29,10 @@ public class Populator {
         Slider s = new Slider(g);
         s.axis = 2;
         sliders.add(s);
+
+        g = world.spawnObject("connectingRod", new Vector3(-3.5f,ht-0.5f,0));
+        ConnectingRod rod = new ConnectingRod(g, r, s);
+        connectors.add(rod);
 
 
         for(int i = 0; i < 12; i++) {

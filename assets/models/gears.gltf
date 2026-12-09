@@ -19,7 +19,8 @@
 				3,
 				4,
 				5,
-				6
+				6,
+				7
 			]
 		}
 	],
@@ -76,6 +77,26 @@
 				-0.250995010137558,
 				0.07423043251037598,
 				-0.22337990999221802
+			]
+		},
+		{
+			"mesh":7,
+			"name":"connectingRod",
+			"rotation":[
+				0,
+				0,
+				-0.7071068286895752,
+				0.7071068286895752
+			],
+			"scale":[
+				0.19250553846359253,
+				0.48940086364746094,
+				0.5393668413162231
+			],
+			"translation":[
+				0,
+				0,
+				-1.5695489645004272
 			]
 		}
 	],
@@ -261,6 +282,20 @@
 					},
 					"indices":35,
 					"material":0
+				}
+			]
+		},
+		{
+			"name":"Plane",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":36,
+						"TEXCOORD_0":37,
+						"NORMAL":38
+					},
+					"indices":39,
+					"material":1
 				}
 			]
 		}
@@ -571,6 +606,40 @@
 			"componentType":5123,
 			"count":588,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":36,
+			"componentType":5126,
+			"count":560,
+			"max":[
+				1.3896913528442383,
+				0.276596337556839,
+				3.641618490219116
+			],
+			"min":[
+				-1.3896911144256592,
+				0,
+				-8.964384078979492
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":37,
+			"componentType":5126,
+			"count":560,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":38,
+			"componentType":5126,
+			"count":560,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":39,
+			"componentType":5123,
+			"count":1200,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -789,11 +858,35 @@
 			"byteLength":1176,
 			"byteOffset":396432,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":6720,
+			"byteOffset":397608,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4480,
+			"byteOffset":404328,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":6720,
+			"byteOffset":408808,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2400,
+			"byteOffset":415528,
+			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":397608,
+			"byteLength":417928,
 			"uri":"gears.bin"
 		}
 	]

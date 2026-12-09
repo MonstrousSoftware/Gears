@@ -13,10 +13,11 @@ public class Rotator {
         this.gameObject = gameObject;
         this.ratio = ratio;
         axis = 1;
-
+        angle = 0;
     }
 
     public void update(float deltaTime) {
+        angle += 60f * ratio * deltaTime;
         if(axis == 0)
             gameObject.scene.modelInstance.transform.rotate(Vector3.X, 60f * ratio * deltaTime);
         else if(axis == 1)
