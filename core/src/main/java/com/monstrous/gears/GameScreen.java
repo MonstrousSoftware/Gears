@@ -5,13 +5,11 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector3;
-import net.mgsx.gltf.loaders.gltf.GLTFLoader;
+import com.badlogic.gdx.utils.Array;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRTextureAttribute;
 import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
 import net.mgsx.gltf.scene3d.scene.Scene;
-import net.mgsx.gltf.scene3d.scene.SceneAsset;
 import net.mgsx.gltf.scene3d.scene.SceneManager;
 import net.mgsx.gltf.scene3d.scene.SceneSkybox;
 import net.mgsx.gltf.scene3d.utils.IBLBuilder;
@@ -19,8 +17,8 @@ import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 /** First screen of the application. Displayed after the application is created. */
 public class GameScreen extends ScreenAdapter {
     private SceneManager sceneManager;
-    private SceneAsset sceneAsset;
-    private Scene scene;
+//    private SceneAsset sceneAsset;
+//    private Scene scene;
     private PerspectiveCamera camera;
     private Cubemap diffuseCubemap;
     private Cubemap environmentCubemap;
@@ -30,28 +28,36 @@ public class GameScreen extends ScreenAdapter {
     private SceneSkybox skybox;
     private DirectionalLightEx light;
     private CameraInputController camController;
+    private World world;
+    private Array<Rotator> rotators;
+    private Array<Slider> sliders;
+    static public final int shadowMapSize = 4096;
 
     @Override
     public void show() {
 
-        // create scene
-        sceneAsset = new GLTFLoader().load(Gdx.files.internal("models/gears.gltf"));
-        scene = new Scene(sceneAsset.scene);
+        // set up world
+        world = new World("models/gears.gltf");
+        rotators = new Array<>();
+        sliders = new Array<>();
+        Populator.populate(world, rotators, sliders);
         sceneManager = new SceneManager();
-        sceneManager.addScene(scene);
 
         // setup camera
         camera = new PerspectiveCamera(60f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        float d = 100f;
+        float d = 50f;
         camera.near = d / 1000f;
         camera.far = d * 4;
         sceneManager.setCamera(camera);
+        camera.position.setFromSpherical(MathUtils.PI / 4, 1 * .3f).scl(10f);
 
         camController = new CameraInputController(camera);
         Gdx.input.setInputProcessor(camController);
 
         // setup light
-        light = new DirectionalLightEx();
+        //light = new DirectionalLightEx();
+        DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
+            .setViewport(50,50,10,100);
         light.direction.set(1, -3, 1).nor();
         light.color.set(Color.WHITE);
         sceneManager.environment.add(light);
@@ -81,16 +87,42 @@ public class GameScreen extends ScreenAdapter {
         sceneManager.updateViewport(width, height);
     }
 
+
+    public void refresh() {
+        sceneManager.getRenderableProviders().clear();        // remove all scenes
+
+        // add scene for each game object
+        int num = world.getNumGameObjects();
+        for(int i = 0; i < num; i++){
+            Scene scene = world.getGameObject(i).scene;
+            sceneManager.addScene(scene);
+        }
+    }
+
+    public void move(float deltaTime){
+        for(Rotator r : rotators){
+            r.update(deltaTime);
+        }
+        for(Slider s : sliders){
+            s.update(deltaTime);
+        }
+    }
+
     @Override
     public void render(float deltaTime) {
         //float deltaTime = Gdx.graphics.getDeltaTime();
+        move(deltaTime);
         time += deltaTime;
 
+        if(world.isDirty())
+            refresh();
+
         // animate camera
-        camera.position.setFromSpherical(MathUtils.PI / 4, time * .3f).scl(10f);
-        camera.up.set(Vector3.Y);
-        camera.lookAt(Vector3.Zero);
-        camera.update();
+        //camera.position.setFromSpherical(MathUtils.PI / 4, time * .3f).scl(10f);
+//        camera.position.setFromSpherical(MathUtils.PI / 4, 1 * .3f).scl(10f);
+//        camera.up.set(Vector3.Y);
+//        camera.lookAt(Vector3.Zero);
+//        camera.update();
 
         // render
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
@@ -101,12 +133,13 @@ public class GameScreen extends ScreenAdapter {
     @Override
     public void dispose() {
         sceneManager.dispose();
-        sceneAsset.dispose();
+        //sceneAsset.dispose();
         environmentCubemap.dispose();
         diffuseCubemap.dispose();
         specularCubemap.dispose();
         brdfLUT.dispose();
         skybox.dispose();
+        world.dispose();
     }
 }
 
