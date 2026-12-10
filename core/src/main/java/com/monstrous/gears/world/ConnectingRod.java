@@ -1,4 +1,4 @@
-package com.monstrous.gears;
+package com.monstrous.gears.world;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;

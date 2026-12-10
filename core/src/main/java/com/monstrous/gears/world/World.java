@@ -1,4 +1,4 @@
-package com.monstrous.gears;
+package com.monstrous.gears.world;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g3d.model.Node;

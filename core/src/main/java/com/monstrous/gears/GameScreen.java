@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.monstrous.gears.gui.GUI;
+import com.monstrous.gears.world.*;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRTextureAttribute;
 import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
@@ -33,6 +35,7 @@ public class GameScreen extends ScreenAdapter {
     private Array<Slider> sliders;
     private Array<ConnectingRod> connectors;
     static public final int shadowMapSize = 4096;
+    public GUI gui;
 
     @Override
     public void show() {
@@ -44,6 +47,8 @@ public class GameScreen extends ScreenAdapter {
         connectors = new Array<>();
         Populator.populate(world, rotators, sliders, connectors);
         sceneManager = new SceneManager();
+
+        gui = new GUI(world, this);
 
         // setup camera
         camera = new PerspectiveCamera(60f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -60,7 +65,7 @@ public class GameScreen extends ScreenAdapter {
         //light = new DirectionalLightEx();
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
-        light.direction.set(1, -1, 1).nor();
+        light.direction.set(1, -3, 1).nor();
         light.color.set(Color.WHITE);
         sceneManager.environment.add(light);
 
@@ -86,7 +91,9 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void resize(int width, int height) {
+
         sceneManager.updateViewport(width, height);
+        gui.resize(width, height);
     }
 
 
@@ -133,6 +140,8 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         sceneManager.update(deltaTime);
         sceneManager.render();
+
+        gui.render(deltaTime);
     }
 
     @Override
@@ -144,7 +153,9 @@ public class GameScreen extends ScreenAdapter {
         specularCubemap.dispose();
         brdfLUT.dispose();
         skybox.dispose();
+        gui.dispose();
         world.dispose();
+
     }
 }
 
