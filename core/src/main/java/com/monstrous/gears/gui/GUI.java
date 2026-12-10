@@ -10,7 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import com.monstrous.gears.GameScreen;
+import com.monstrous.gears.screens.GameScreen;
 import com.monstrous.gears.world.World;
 
 public class GUI implements Disposable {

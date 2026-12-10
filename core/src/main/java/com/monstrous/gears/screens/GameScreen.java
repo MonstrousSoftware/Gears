@@ -1,12 +1,12 @@
-package com.monstrous.gears;
+package com.monstrous.gears.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
 import com.monstrous.gears.gui.GUI;
 import com.monstrous.gears.world.*;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
@@ -30,6 +30,7 @@ public class GameScreen extends ScreenAdapter {
     private DirectionalLightEx light;
     private CameraInputController camController;
     private World world;
+    private Music music;
 
     static public final int shadowMapSize = 4096;
     public GUI gui;
@@ -89,6 +90,11 @@ public class GameScreen extends ScreenAdapter {
         // setup skybox
         skybox = new SceneSkybox(environmentCubemap);
         sceneManager.setSkyBox(skybox);
+
+        music = Gdx.audio.newMusic(Gdx.files.internal("sound/dkfilms-a-place-without-its-soul-267063.mp3"));
+        music.setLooping(true);
+        music.setVolume(0.6f);
+        music.play();
     }
 
     @Override
@@ -148,6 +154,7 @@ public class GameScreen extends ScreenAdapter {
         skybox.dispose();
         gui.dispose();
         world.dispose();
+        music.dispose();
 
     }
 }
