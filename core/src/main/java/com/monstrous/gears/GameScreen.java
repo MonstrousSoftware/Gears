@@ -60,7 +60,7 @@ public class GameScreen extends ScreenAdapter {
         //light = new DirectionalLightEx();
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
-        light.direction.set(1, -3, 1).nor();
+        light.direction.set(1, -1, 1).nor();
         light.color.set(Color.WHITE);
         sceneManager.environment.add(light);
 

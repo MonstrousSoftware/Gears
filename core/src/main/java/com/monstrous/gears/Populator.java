@@ -36,6 +36,11 @@ public class Populator {
 
         world.spawnObject("engine", new Vector3(-3.5f,ht-0.5f,-12));
 
+        GameObject z = world.spawnObject("zodiacInner", new Vector3(0,0,0));
+        r = new Rotator(z, 0.01f);
+        rotators.add(r);
+        world.spawnObject("zodiacOuter", new Vector3(0,0,0));
+
 
         for(int i = 0; i < 12; i++) {
             addSpindle(world, rotators, ht, ratio, x);
