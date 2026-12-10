@@ -1,11 +1,13 @@
 package com.monstrous.gears.gui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.monstrous.gears.GameScreen;
@@ -18,6 +20,11 @@ public class GUI implements Disposable {
     private World world;
     private GameScreen screen;
     private Label soulsLabel, yearsLabel, fuelLabel, waterLabel;
+    private TextButton buttonTurn;
+    private TextButton buttonWater;
+    private TextButton buttonFuel;
+    private TextButton buttonEngine;
+    private TextButton buttonGears;
 
     public GUI(World world, GameScreen screen) {
         this.world = world;
@@ -30,6 +37,7 @@ public class GUI implements Disposable {
         yearsLabel = new Label("0", skin);
         fuelLabel = new Label("0", skin);
         waterLabel = new Label("0", skin);
+        makeButtons();
     }
 
     private void rebuild() {
@@ -67,31 +75,88 @@ public class GUI implements Disposable {
         stats.add(fuelLabel).pad(5);
         stats.add(new Label("/ 10", skin)).pad(5).left().row();
 
-        screenTable.add(stats).pad(20).top();
+        screenTable.add(stats).pad(20).top().row();
 
-        TextButton buttonTurn = new TextButton("Turn", skin);
-        TextButton buttonWater = new TextButton("Buy Water", skin);
-        TextButton buttonFuel = new TextButton("Buy Fuel", skin);
-        TextButton buttonEngine = new TextButton("Buy Engine", skin);
-        TextButton buttonGears = new TextButton("Buy Gears", skin);
+
 
         // Button bar
         Table buttons = new Table();
         buttons.add(buttonTurn);
         buttons.add(buttonWater);
         buttons.add(buttonFuel);
-        buttons.add(buttonEngine);
-        buttons.add(buttonGears);
+        if(!world.haveEngine)
+            buttons.add(buttonEngine);
+        if(world.numGears < World.MAX_GEARS)
+            buttons.add(buttonGears);
 
 
-        screenTable.add(buttons).colspan(3).bottom().left().expandY();
+        screenTable.add(buttons).colspan(3).bottom().expandY();
 
         //screenTable.add().bottom().left().expandY();
 
         stage.addActor(screenTable);
     }
 
+
+
+
+    private void makeButtons(){
+        buttonTurn = new TextButton("Turn", skin);
+        buttonWater = new TextButton("Buy Water", skin);
+        buttonFuel = new TextButton("Buy Fuel", skin);
+        buttonEngine = new TextButton("Buy Engine", skin);
+        buttonGears = new TextButton("Buy Gears", skin);
+
+        buttonTurn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+            }
+        });
+
+        buttonWater.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                world.buyWater();
+            }
+        });
+
+        buttonFuel.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                world.buyFuel();
+            }
+        });
+
+
+        buttonEngine.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                world.buyEngine();
+                rebuild();
+            }
+        });
+
+        buttonGears.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                world.buyGears();
+                if(world.numGears >= World.MAX_GEARS)
+                    rebuild();
+            }
+        });
+    }
+
+    private void update(float deltaTime){
+        if(buttonTurn.isPressed())
+            world.move(deltaTime);
+        soulsLabel.setText(world.souls);
+        yearsLabel.setText((int) world.years);
+        waterLabel.setText((int) world.water);
+        fuelLabel.setText((int) world.fuel);
+    }
+
     public void render(float deltaTime) {
+        update(deltaTime);
         stage.act(deltaTime);
         stage.draw();
     }

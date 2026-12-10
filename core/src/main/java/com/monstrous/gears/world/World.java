@@ -2,6 +2,7 @@ package com.monstrous.gears.world;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g3d.model.Node;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
@@ -10,10 +11,22 @@ import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneAsset;
 
 public class World implements Disposable {
+    public static int MAX_GEARS = 8;
 
+    public int souls;
+    public float years;
+    public float water;
+    public float fuel;
+    private float timeToNextSoul;
+    public boolean haveEngine;
+    public int numGears;
     private final Array<GameObject> gameObjects;
     private final SceneAsset sceneAsset;
     private boolean isDirty;
+    private Array<Rotator> rotators;
+    private Array<Slider> sliders;
+    private Array<ConnectingRod> connectors;
+    private Populator populator;
 
     public World(String modelFileName) {
         gameObjects = new Array<>();
@@ -21,6 +34,20 @@ public class World implements Disposable {
         for(Node node : sceneAsset.scene.model.nodes){  // print some debug info
             Gdx.app.log("Node ", node.id);
         }
+        rotators = new Array<>();
+        sliders = new Array<>();
+        connectors = new Array<>();
+
+        souls = 0;
+        years = 0;
+        water = 0;
+        fuel = 0;
+        timeToNextSoul = 0.5f;
+        haveEngine = false;
+        numGears = 0;
+
+        populator = new Populator();
+        populator.populate(this, rotators, sliders, connectors);
     }
 
     public boolean isDirty(){
@@ -57,8 +84,57 @@ public class World implements Disposable {
         isDirty = true;
     }
 
+    public void move(float deltaTime){
+        for(Rotator r : rotators){
+            r.update(deltaTime);
+        }
+//        for(Slider s : sliders){
+//            s.update(deltaTime);
+//        }
+        for(ConnectingRod c : connectors){
+            c.update(deltaTime);
+        }
+    }
+
     public void update( float deltaTime ) {
-        // to be written
+        //move(deltaTime);
+        timeToNextSoul -= deltaTime;
+        if(timeToNextSoul < 0f){
+            timeToNextSoul = MathUtils.random(1f);
+            souls++;
+        }
+    }
+
+    public void buyWater(){
+        if(souls >= 1 && water < 10) {
+            souls--;
+            water++;
+        }
+    }
+
+    public void buyFuel(){
+        if(souls >= 10 && fuel < 10) {
+            souls-=10;
+            fuel++;
+        }
+    }
+
+    public void buyEngine(){
+        int cost = 0;
+        if(souls >= cost && !haveEngine) {
+            souls-=cost;
+            haveEngine = true;
+            populator.addEngine( this, sliders, connectors);
+        }
+    }
+
+    public void buyGears(){
+        int cost = 0;
+        if(souls >= cost && numGears < MAX_GEARS) {
+            souls-=cost;
+            numGears++;
+            populator.addGears(numGears, this, rotators);
+        }
     }
 
     @Override

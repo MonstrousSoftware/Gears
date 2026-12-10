@@ -1,6 +1,7 @@
 package com.monstrous.gears;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
@@ -31,9 +32,7 @@ public class GameScreen extends ScreenAdapter {
     private DirectionalLightEx light;
     private CameraInputController camController;
     private World world;
-    private Array<Rotator> rotators;
-    private Array<Slider> sliders;
-    private Array<ConnectingRod> connectors;
+
     static public final int shadowMapSize = 4096;
     public GUI gui;
 
@@ -42,10 +41,10 @@ public class GameScreen extends ScreenAdapter {
 
         // set up world
         world = new World("models/gears.gltf");
-        rotators = new Array<>();
-        sliders = new Array<>();
-        connectors = new Array<>();
-        Populator.populate(world, rotators, sliders, connectors);
+//        rotators = new Array<>();
+//        sliders = new Array<>();
+//        connectors = new Array<>();
+//        Populator.populate(world, rotators, sliders, connectors);
         sceneManager = new SceneManager();
 
         gui = new GUI(world, this);
@@ -58,8 +57,12 @@ public class GameScreen extends ScreenAdapter {
         sceneManager.setCamera(camera);
         camera.position.setFromSpherical(MathUtils.PI / 4, 1 * .3f).scl(10f);
 
+
+        InputMultiplexer im = new InputMultiplexer();
         camController = new CameraInputController(camera);
-        Gdx.input.setInputProcessor(camController);
+        im.addProcessor(gui.stage);
+        im.addProcessor(camController);
+        Gdx.input.setInputProcessor(im);
 
         // setup light
         //light = new DirectionalLightEx();
@@ -108,22 +111,13 @@ public class GameScreen extends ScreenAdapter {
         }
     }
 
-    public void move(float deltaTime){
-        for(Rotator r : rotators){
-            r.update(deltaTime);
-        }
-//        for(Slider s : sliders){
-//            s.update(deltaTime);
-//        }
-        for(ConnectingRod c : connectors){
-            c.update(deltaTime);
-        }
-    }
+
 
     @Override
     public void render(float deltaTime) {
-        //float deltaTime = Gdx.graphics.getDeltaTime();
-        move(deltaTime);
+
+        world.update(deltaTime);
+        //move(deltaTime);
         time += deltaTime;
 
         if(world.isDirty())

@@ -1,0 +1,36 @@
+
+khronos.png
+size: 512, 512
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+CaesarDressing-Regular
+  rotate: false
+  xy: 1, 384
+  size: 506, 121
+  orig: 506, 121
+  offset: 0, 0
+  index: -1
+CaesarDressing-Regular(1)
+  rotate: false
+  xy: 1, 234
+  size: 505, 148
+  orig: 505, 148
+  offset: 0, 0
+  index: -1
+button
+  rotate: false
+  xy: 1, 170
+  size: 185, 62
+  split: 19, 21, 23, 23
+  orig: 185, 62
+  offset: 0, 0
+  index: -1
+buttonDown
+  rotate: false
+  xy: 1, 106
+  size: 185, 62
+  split: 19, 18, 23, 19
+  orig: 185, 62
+  offset: 0, 0
+  index: -1

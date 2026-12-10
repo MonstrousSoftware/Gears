@@ -1,0 +1,61 @@
+{
+com.badlogic.gdx.graphics.g2d.BitmapFont: {
+	Outline24: {
+		file: CaesarDressing-Regular(1).fnt
+		scaledSize: -1
+		markupEnabled: false
+		flip: false
+	}
+	Regular24: {
+		file: CaesarDressing-Regular.fnt
+		scaledSize: -1
+		markupEnabled: false
+		flip: false
+	}
+}
+com.badlogic.gdx.graphics.Color: {
+	AZURE: {
+		r: 0.05490196
+		g: 0.94509804
+		b: 0.85882354
+		a: 1
+	}
+	BLACK: {
+		r: 0
+		g: 0
+		b: 0
+		a: 1
+	}
+	WHITE: {
+		r: 1
+		g: 1
+		b: 1
+		a: 1
+	}
+}
+com.badlogic.gdx.scenes.scene2d.ui.Button$ButtonStyle: {
+	default: {
+		up: button
+		down: buttonDown
+	}
+}
+com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle: {
+	default: {
+		font: Outline24
+		fontColor: AZURE
+	}
+}
+com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle: {
+	default: {
+		parent: default
+		font: Outline24
+		fontColor: AZURE
+		downFontColor: WHITE
+	}
+}
+com.badlogic.gdx.scenes.scene2d.ui.TextTooltip$TextTooltipStyle: {
+	default: {
+		label: default
+	}
+}
+}
