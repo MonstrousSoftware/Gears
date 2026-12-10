@@ -19,7 +19,7 @@ public class GUI implements Disposable {
     private Skin skin;
     private World world;
     private GameScreen screen;
-    private Label soulsLabel, yearsLabel, fuelLabel, waterLabel;
+    private Label soulsLabel, yearsLabel, fuelLabel, waterLabel, powerLabel;
     private TextButton buttonTurn;
     private TextButton buttonWater;
     private TextButton buttonFuel;
@@ -37,6 +37,7 @@ public class GUI implements Disposable {
         yearsLabel = new Label("0", skin);
         fuelLabel = new Label("0", skin);
         waterLabel = new Label("0", skin);
+        powerLabel = new Label("0", skin);
         makeButtons();
     }
 
@@ -69,11 +70,14 @@ public class GUI implements Disposable {
         // stats table
         Table stats = new Table();
         stats.add(new Label("Water: ", skin)).pad(5);
-        stats.add(waterLabel).pad(5);
+        stats.add(waterLabel).width(20).pad(5);
         stats.add(new Label("/ 10", skin)).pad(5).left().row();
         stats.add(new Label("Fuel: ", skin)).pad(5);
-        stats.add(fuelLabel).pad(5);
+        stats.add(fuelLabel).width(20).pad(5);
         stats.add(new Label("/ 10", skin)).pad(5).left().row();
+        stats.add(new Label("Engine: ", skin)).pad(5);
+        stats.add(powerLabel).width(30).pad(5);
+        stats.add(new Label(" %", skin)).pad(5).left().row();
 
         screenTable.add(stats).pad(20).top().row();
 
@@ -158,6 +162,7 @@ public class GUI implements Disposable {
         yearsLabel.setText((int) world.years);
         waterLabel.setText((int) world.water);
         fuelLabel.setText((int) world.fuel);
+        powerLabel.setText((int) (world.engineSpeed * 100));
     }
 
     public void render(float deltaTime) {

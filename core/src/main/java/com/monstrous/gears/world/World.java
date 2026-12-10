@@ -34,6 +34,7 @@ public class World implements Disposable {
     private Array<Slider> sliders;
     private Array<ConnectingRod> connectors;
     private Populator populator;
+    public float engineSpeed;
 
     public World(String modelFileName) {
         gameObjects = new Array<>();
@@ -45,13 +46,14 @@ public class World implements Disposable {
         sliders = new Array<>();
         connectors = new Array<>();
 
-        souls = 0;
+        souls = 1000;
         years = 0;
         water = 0;
         fuel = 0;
         timeToNextSoul = 0.5f;
         haveEngine = false;
-        numGears = 0;
+        numGears = 1;
+        engineSpeed = 0;
 
         populator = new Populator();
         populator.populate(this, rotators, sliders, connectors);
@@ -91,20 +93,41 @@ public class World implements Disposable {
         isDirty = true;
     }
 
-    public void move(float deltaTime){
+    public void move(float deltaRotation){
         for(Rotator r : rotators){
-            r.update(deltaTime);
+            r.update(deltaRotation);
         }
 //        for(Slider s : sliders){
 //            s.update(deltaTime);
 //        }
         for(ConnectingRod c : connectors){
-            c.update(deltaTime);
+            c.update();
+        }
+    }
+
+    private void updateEngine( float deltaTime ){
+        if(!haveEngine)
+            return;
+
+        // more gears means more load, means more consumption and slower to start/top
+        float engineLoad = (float) numGears;
+        if(fuel == 0 || water == 0){
+            engineSpeed = Math.max(engineSpeed - deltaTime * 0.1f * engineLoad, 0.0f);
+        } else {
+            engineSpeed = Math.min(engineSpeed + deltaTime * 0.1f * engineLoad, 1.0f);
+            fuel -= 0.02f * engineLoad * engineSpeed * deltaTime;
+            if(fuel < 0)
+                fuel = 0;
+            water -= 0.04f* engineLoad * engineSpeed * deltaTime;
+            if(water < 0)
+                water = 0;
         }
     }
 
     public void update( float deltaTime ) {
-        //move(deltaTime);
+        updateEngine(deltaTime);
+        move(deltaTime * engineSpeed);
+
         timeToNextSoul -= deltaTime;
         if(timeToNextSoul < 0f){
             timeToNextSoul = MathUtils.random(1f);
@@ -139,8 +162,9 @@ public class World implements Disposable {
         int cost = COST_GEARS;
         if(souls >= cost && numGears < MAX_GEARS) {
             souls-=cost;
-            numGears++;
             populator.addGears(numGears, this, rotators);
+            numGears++;
+            populator.setGearing(numGears);
         }
     }
 

@@ -30,7 +30,7 @@ public class ConnectingRod {
         sliderConnectionPosition = new Vector3();
     }
 
-    public void update(float deltaTime) {
+    public void update() {
         // match position and orientation to the rotator and slider
         rotator.gameObject.scene.modelInstance.transform.getTranslation(pos);
 

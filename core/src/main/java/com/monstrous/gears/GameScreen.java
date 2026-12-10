@@ -20,8 +20,6 @@ import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 /** First screen of the application. Displayed after the application is created. */
 public class GameScreen extends ScreenAdapter {
     private SceneManager sceneManager;
-//    private SceneAsset sceneAsset;
-//    private Scene scene;
     private PerspectiveCamera camera;
     private Cubemap diffuseCubemap;
     private Cubemap environmentCubemap;
@@ -70,7 +68,7 @@ public class GameScreen extends ScreenAdapter {
             .setViewport(50,50,10,100);
         light.direction.set(1, -3, 1).nor();
         light.color.set(Color.YELLOW);
-        light.intensity = 5f;
+       // light.intensity = 5f;
         sceneManager.environment.add(light);
 
         // setup quick IBL (image based lighting)
