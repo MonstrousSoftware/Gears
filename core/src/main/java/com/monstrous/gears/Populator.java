@@ -34,6 +34,8 @@ public class Populator {
         ConnectingRod rod = new ConnectingRod(g, r, s);
         connectors.add(rod);
 
+        world.spawnObject("engine", new Vector3(-3.5f,ht-0.5f,-12));
+
 
         for(int i = 0; i < 12; i++) {
             addSpindle(world, rotators, ht, ratio, x);
