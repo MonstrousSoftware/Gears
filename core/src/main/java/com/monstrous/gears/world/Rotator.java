@@ -7,6 +7,7 @@ public class Rotator {
     public float ratio;
     public float angle;
     public int axis;    // 0,1,2 for x, y, z (y is default)
+    public float revolutions;
 
 
     public Rotator(GameObject gameObject, float ratio) {
@@ -14,10 +15,12 @@ public class Rotator {
         this.ratio = ratio;
         axis = 1;
         angle = 0;
+        revolutions = 0;
     }
 
     public void update(float deltaTime) {
         angle += 60f * ratio * deltaTime;
+        revolutions = angle / 360f;
         if(axis == 0)
             gameObject.scene.modelInstance.transform.rotate(Vector3.X, 60f * ratio * deltaTime);
         else if(axis == 1)

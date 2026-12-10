@@ -63,7 +63,7 @@ public class GUI implements Disposable {
 
         Table t2 = new Table();
         t2.add(new Label("Years: ", skin)).pad(15);
-        t2.add(yearsLabel).pad(15);
+        t2.add(yearsLabel).width(100).pad(15);
         screenTable.add(t2).right();
         screenTable.row();
 
@@ -157,7 +157,7 @@ public class GUI implements Disposable {
         buttonGears.setDisabled(world.souls < World.COST_GEARS);
 
         if(buttonTurn.isPressed())
-            world.move(deltaTime);
+            world.move(deltaTime*0.2f);
         soulsLabel.setText(world.souls);
         yearsLabel.setText((int) world.years);
         waterLabel.setText((int) world.water);

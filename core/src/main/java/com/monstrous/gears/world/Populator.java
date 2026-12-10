@@ -4,11 +4,11 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 
 public class Populator {
-    public static float BASE_ROTATION_SPEED = 0.7f;
+    public static float BASE_RATIO = 0.7f;
     public static float GEAR_DY = 0.3f; // distance between 2 gears on a spindle
 
     private Rotator crankRotator;
-    private Rotator zodiacRotator;
+    public Rotator zodiacRotator;
 
     public void populate(World world, Array<Rotator> rotators, Array<Slider> sliders, Array<ConnectingRod> connectors) {
         world.clear();
@@ -16,7 +16,7 @@ public class Populator {
         world.spawnObject("arena", new Vector3(0,0,0));
 
         float ht = 4.0f;
-        float ratio = BASE_ROTATION_SPEED;
+        float ratio = BASE_RATIO;
         float x = 0;
 
         GameObject g = world.spawnObject("bevelGear", new Vector3(0,ht-0.5f,0));
@@ -66,7 +66,7 @@ public class Populator {
 
     public void addGears(int gearIndex, World world, Array<Rotator> rotators){
         float ht = 4.0f;
-        float ratio = BASE_ROTATION_SPEED;
+        float ratio = BASE_RATIO;
         float x = 0;
 
         for(int i = 0; i < gearIndex; i++) {
@@ -80,6 +80,6 @@ public class Populator {
     }
 
     public void setGearing(int numGears){
-        zodiacRotator.ratio = BASE_ROTATION_SPEED * (float)Math.pow(2.0, numGears-1);
+        zodiacRotator.ratio = BASE_RATIO * (float)Math.pow(2.0, numGears-1);
     }
 }

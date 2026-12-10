@@ -46,11 +46,11 @@ public class World implements Disposable {
         sliders = new Array<>();
         connectors = new Array<>();
 
-        souls = 1000;
+        souls = 0;
         years = 0;
         water = 0;
         fuel = 0;
-        timeToNextSoul = 0.5f;
+        timeToNextSoul = 0.1f;
         haveEngine = false;
         numGears = 1;
         engineSpeed = 0;
@@ -97,9 +97,6 @@ public class World implements Disposable {
         for(Rotator r : rotators){
             r.update(deltaRotation);
         }
-//        for(Slider s : sliders){
-//            s.update(deltaTime);
-//        }
         for(ConnectingRod c : connectors){
             c.update();
         }
@@ -112,7 +109,7 @@ public class World implements Disposable {
         // more gears means more load, means more consumption and slower to start/top
         float engineLoad = (float) numGears;
         if(fuel == 0 || water == 0){
-            engineSpeed = Math.max(engineSpeed - deltaTime * 0.1f * engineLoad, 0.0f);
+            engineSpeed = Math.max(engineSpeed - deltaTime * 0.01f * engineLoad, 0.0f);
         } else {
             engineSpeed = Math.min(engineSpeed + deltaTime * 0.1f * engineLoad, 1.0f);
             fuel -= 0.02f * engineLoad * engineSpeed * deltaTime;
@@ -127,10 +124,12 @@ public class World implements Disposable {
     public void update( float deltaTime ) {
         updateEngine(deltaTime);
         move(deltaTime * engineSpeed);
+        float gameTimePassed = populator.zodiacRotator.revolutions - years;
+        years = populator.zodiacRotator.revolutions;
 
-        timeToNextSoul -= deltaTime;
+        timeToNextSoul -= gameTimePassed;
         if(timeToNextSoul < 0f){
-            timeToNextSoul = MathUtils.random(1f);
+            timeToNextSoul = MathUtils.random(1f/20f);  // in game years
             souls++;
         }
     }
