@@ -105,9 +105,9 @@ public class GameScreen extends ScreenAdapter {
         for(Rotator r : rotators){
             r.update(deltaTime);
         }
-        for(Slider s : sliders){
-            s.update(deltaTime);
-        }
+//        for(Slider s : sliders){
+//            s.update(deltaTime);
+//        }
         for(ConnectingRod c : connectors){
             c.update(deltaTime);
         }

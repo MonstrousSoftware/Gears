@@ -18,11 +18,15 @@ public class Slider {
         gameObject.scene.modelInstance.transform.getTranslation(startPos);
     }
 
-    public void update(float deltaTime) {
-        phase += 1f * deltaTime;
-        float dx = (float) Math.sin(phase) * AMPLITUDE;
+//    public void update(float deltaTime) {
+//        phase += 1f * deltaTime;
+//        float dx = (float) Math.sin(phase) * AMPLITUDE;
+//
+//        gameObject.scene.modelInstance.transform.setTranslation(startPos.x, startPos.y, startPos.z+dx);
+//    }
 
-        gameObject.scene.modelInstance.transform.setTranslation(startPos.x, startPos.y, startPos.z+dx);
+    public void setPosition(Vector3 pos){
+        gameObject.scene.modelInstance.transform.setTranslation(pos);
     }
 
 }
