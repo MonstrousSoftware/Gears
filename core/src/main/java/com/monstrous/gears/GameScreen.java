@@ -69,7 +69,8 @@ public class GameScreen extends ScreenAdapter {
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
         light.direction.set(1, -3, 1).nor();
-        light.color.set(Color.WHITE);
+        light.color.set(Color.YELLOW);
+        light.intensity = 5f;
         sceneManager.environment.add(light);
 
         // setup quick IBL (image based lighting)
@@ -82,7 +83,7 @@ public class GameScreen extends ScreenAdapter {
         // This texture is provided by the library, no need to have it in your assets.
         brdfLUT = new Texture(Gdx.files.classpath("net/mgsx/gltf/shaders/brdfLUT.png"));
 
-        sceneManager.setAmbientLight(1f);
+        sceneManager.setAmbientLight(0.5f);
         sceneManager.environment.set(new PBRTextureAttribute(PBRTextureAttribute.BRDFLUTTexture, brdfLUT));
         sceneManager.environment.set(PBRCubemapAttribute.createSpecularEnv(specularCubemap));
         sceneManager.environment.set(PBRCubemapAttribute.createDiffuseEnv(diffuseCubemap));

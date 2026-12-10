@@ -26,10 +26,22 @@ com.badlogic.gdx.graphics.Color: {
 		b: 0
 		a: 1
 	}
+	GREY: {
+		r: 0.7058824
+		g: 0.7058824
+		b: 0.7058824
+		a: 1
+	}
 	WHITE: {
 		r: 1
 		g: 1
 		b: 1
+		a: 1
+	}
+	YELLOW: {
+		r: 1
+		g: 0.8820225
+		b: 0
 		a: 1
 	}
 }
@@ -51,6 +63,9 @@ com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle: {
 		font: Outline24
 		fontColor: AZURE
 		downFontColor: WHITE
+		overFontColor: YELLOW
+		focusedFontColor: YELLOW
+		disabledFontColor: GREY
 	}
 }
 com.badlogic.gdx.scenes.scene2d.ui.TextTooltip$TextTooltipStyle: {

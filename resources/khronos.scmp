@@ -111,12 +111,32 @@ jsonData: {
 		{
 			class: com.ray3k.skincomposer.data.ColorData
 			color: {
+				r: 0.7058824
+				g: 0.7058824
+				b: 0.7058824
+				a: 1
+			}
+			name: GREY
+		}
+		{
+			class: com.ray3k.skincomposer.data.ColorData
+			color: {
 				r: 1
 				g: 1
 				b: 1
 				a: 1
 			}
 			name: WHITE
+		}
+		{
+			class: com.ray3k.skincomposer.data.ColorData
+			color: {
+				r: 1
+				g: 0.8820225
+				b: 0
+				a: 1
+			}
+			name: YELLOW
 		}
 	]
 	fonts: [
@@ -1524,19 +1544,19 @@ jsonData: {
 						type: com.badlogic.gdx.graphics.Color
 						name: overFontColor
 						optional: true
-						value: null
+						value: YELLOW
 					}
 					focusedFontColor: {
 						type: com.badlogic.gdx.graphics.Color
 						name: focusedFontColor
 						optional: true
-						value: null
+						value: YELLOW
 					}
 					disabledFontColor: {
 						type: com.badlogic.gdx.graphics.Color
 						name: disabledFontColor
 						optional: true
-						value: null
+						value: GREY
 					}
 					checkedFontColor: {
 						type: com.badlogic.gdx.graphics.Color

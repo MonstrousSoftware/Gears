@@ -147,6 +147,11 @@ public class GUI implements Disposable {
     }
 
     private void update(float deltaTime){
+        buttonWater.setDisabled(world.souls < World.COST_WATER);
+        buttonFuel.setDisabled(world.souls < World.COST_FUEL);
+        buttonEngine.setDisabled(world.souls < World.COST_ENGINE);
+        buttonGears.setDisabled(world.souls < World.COST_GEARS);
+
         if(buttonTurn.isPressed())
             world.move(deltaTime);
         soulsLabel.setText(world.souls);

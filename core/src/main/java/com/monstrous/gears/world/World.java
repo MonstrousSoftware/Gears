@@ -13,6 +13,13 @@ import net.mgsx.gltf.scene3d.scene.SceneAsset;
 public class World implements Disposable {
     public static int MAX_GEARS = 8;
 
+    public static int COST_WATER = 1;
+    public static int COST_FUEL = 10;
+    public static int COST_ENGINE = 50;
+    public static int COST_GEARS = 20;
+
+
+
     public int souls;
     public float years;
     public float water;
@@ -106,21 +113,21 @@ public class World implements Disposable {
     }
 
     public void buyWater(){
-        if(souls >= 1 && water < 10) {
-            souls--;
+        if(souls >= COST_WATER && water < 10) {
+            souls-=COST_WATER;
             water++;
         }
     }
 
     public void buyFuel(){
-        if(souls >= 10 && fuel < 10) {
-            souls-=10;
+        if(souls >= COST_FUEL && fuel < 10) {
+            souls-=COST_FUEL;
             fuel++;
         }
     }
 
     public void buyEngine(){
-        int cost = 0;
+        int cost = COST_ENGINE;
         if(souls >= cost && !haveEngine) {
             souls-=cost;
             haveEngine = true;
@@ -129,7 +136,7 @@ public class World implements Disposable {
     }
 
     public void buyGears(){
-        int cost = 0;
+        int cost = COST_GEARS;
         if(souls >= cost && numGears < MAX_GEARS) {
             souls-=cost;
             numGears++;
