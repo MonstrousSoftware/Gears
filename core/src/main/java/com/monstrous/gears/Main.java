@@ -7,7 +7,10 @@ import com.monstrous.gears.screens.LoadAssetsScreen;
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends Game {
     @Override
+//    //public void create() {
+//        setScreen(new LoadAssetsScreen(this));
+//    }
     public void create() {
-        setScreen(new LoadAssetsScreen(this));
+        setScreen(new GameScreen());
     }
 }

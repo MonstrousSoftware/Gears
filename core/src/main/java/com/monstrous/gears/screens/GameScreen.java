@@ -5,10 +5,13 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector3;
 import com.monstrous.gears.gui.GUI;
 import com.monstrous.gears.world.*;
+import net.mgsx.gltf.scene3d.attributes.FogAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRTextureAttribute;
 import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
@@ -50,8 +53,8 @@ public class GameScreen extends ScreenAdapter {
 
         // setup camera
         camera = new PerspectiveCamera(60f, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        float d = 50f;
-        camera.near = d / 1000f;
+        float d = 250f;
+        camera.near = 1f;
         camera.far = d * 4;
         sceneManager.setCamera(camera);
         camera.position.setFromSpherical(MathUtils.PI / 4, 1 * .3f).scl(10f);
@@ -86,6 +89,11 @@ public class GameScreen extends ScreenAdapter {
         sceneManager.environment.set(new PBRTextureAttribute(PBRTextureAttribute.BRDFLUTTexture, brdfLUT));
         sceneManager.environment.set(PBRCubemapAttribute.createSpecularEnv(specularCubemap));
         sceneManager.environment.set(PBRCubemapAttribute.createDiffuseEnv(diffuseCubemap));
+
+//        sceneManager.environment.set(new ColorAttribute(ColorAttribute.Fog, Color.LIGHT_GRAY));
+//        sceneManager.environment.set(new FogAttribute(FogAttribute.FogEquation).set(2, 400, 2.0f));
+
+
 
         // setup skybox
         skybox = new SceneSkybox(environmentCubemap);
@@ -129,11 +137,20 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-        //camera.position.setFromSpherical(MathUtils.PI / 4, time * .3f).scl(10f);
-//        camera.position.setFromSpherical(MathUtils.PI / 4, 1 * .3f).scl(10f);
-//        camera.up.set(Vector3.Y);
-//        camera.lookAt(Vector3.Zero);
-//        camera.update();
+        float cameraDistance = 20f + world.years/50f;
+        float polarAngle = MathUtils.PI / 3;
+        if(world.years > 1000){
+            float alpha = Math.min((world.years-1000)/100f, 1.0f);
+            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
+            cameraDistance = 40f + 260f*alpha;
+        }
+        camera.position.setFromSpherical(0.1f*time * MathUtils.PI / 4, polarAngle).scl(cameraDistance);
+        float y = camera.position.z;
+        camera.position.z = camera.position.y;
+        camera.position.y = y;
+        camera.up.set(Vector3.Y);
+        camera.lookAt(Vector3.Zero);
+        camera.update();
 
         // render
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
