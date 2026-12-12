@@ -29,7 +29,6 @@ public class IntroScreen extends ScreenAdapter {
     private float timer;
     private Music narration;
 
-
     public IntroScreen(Main game) {
         this.game = game;
     }

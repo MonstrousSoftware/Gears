@@ -1,6 +1,7 @@
 package com.monstrous.gears.gui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -26,6 +27,8 @@ public class GUI implements Disposable {
     private TextButton buttonFuel;
     private TextButton buttonEngine;
     private TextButton buttonGears;
+    private TextTooltip gearTip;
+    private Sound buttonSound;
 
     public GUI(World world, GameScreen screen) {
         this.world = world;
@@ -44,6 +47,8 @@ public class GUI implements Disposable {
         endLabel = new Label("", skin);
         endLabel.setColor(Color.GOLD);
         endLabel.setAlignment(Align.center);
+        buttonSound = Gdx.audio.newSound(Gdx.files.internal("sound/click_002.ogg"));
+
         makeButtons();
     }
 
@@ -134,25 +139,29 @@ public class GUI implements Disposable {
         buttonEngine.addListener(tip);
 
         buttonGears = new TextButton("Buy Gears", skin);
-        tip = new TextTooltip("Extra gears make rotations faster.", skin);
-        buttonGears.addListener(tip);
+        gearTip = new TextTooltip("Extra gears make rotations faster. The price varies.", skin);
+        buttonGears.addListener(gearTip);
 
         buttonTurn.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                buttonSound.play();
             }
         });
 
         buttonWater.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                buttonSound.play();
                 world.buyWater();
+
             }
         });
 
         buttonFuel.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                buttonSound.play();
                 world.buyFuel();
             }
         });
@@ -161,6 +170,7 @@ public class GUI implements Disposable {
         buttonEngine.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                buttonSound.play();
                 world.buyEngine();
                 rebuild();
             }
@@ -169,6 +179,7 @@ public class GUI implements Disposable {
         buttonGears.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                buttonSound.play();
                 world.buyGears();
                 if(world.numGears >= World.MAX_GEARS)
                     rebuild();
@@ -209,6 +220,7 @@ public class GUI implements Disposable {
     public void dispose() {
         stage.dispose();
         skin.dispose();
+        buttonSound.dispose();
     }
 
     public String TEXT = "AND SO THE STARS GLIDE\nFOREVER MORE ACROSS THE SKY\nWHILE THE WORLD PROGRESSES\nAND MORE SOULS PERISH\nAS KHRONOS LABOURS\nINTO ETERNITY.";

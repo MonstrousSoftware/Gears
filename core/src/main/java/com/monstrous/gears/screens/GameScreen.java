@@ -38,6 +38,7 @@ public class GameScreen extends ScreenAdapter {
     private World world;
     private Music music;
 
+
     static public final int shadowMapSize = 4096;
     public GUI gui;
 
