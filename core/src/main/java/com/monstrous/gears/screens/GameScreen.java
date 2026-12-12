@@ -3,6 +3,7 @@ package com.monstrous.gears.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
@@ -18,6 +19,7 @@ import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
 import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneManager;
 import net.mgsx.gltf.scene3d.scene.SceneSkybox;
+import net.mgsx.gltf.scene3d.utils.EnvironmentUtil;
 import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 
 /** First screen of the application. Displayed after the application is created. */
@@ -67,13 +69,18 @@ public class GameScreen extends ScreenAdapter {
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
         light.direction.set(1, -3, 1).nor();
-        light.color.set(Color.YELLOW);
-       // light.intensity = 5f;
+        light.intensity = 2f;
         sceneManager.environment.add(light);
+
 
         // setup quick IBL (image based lighting)
         IBLBuilder iblBuilder = IBLBuilder.createOutdoor(light);
-        environmentCubemap = iblBuilder.buildEnvMap(1024);
+//        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
+//            "textures/environment/environment_", ".png", EnvironmentUtil.FACE_NAMES_NEG_POS);
+        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
+            "skybox/26-07-17-18-42-51_", ".png", EnvironmentUtil.FACE_NAMES_FULL);
+
+        //environmentCubemap = iblBuilder.buildEnvMap(1024);
         diffuseCubemap = iblBuilder.buildIrradianceMap(256);
         specularCubemap = iblBuilder.buildRadianceMap(10);
         iblBuilder.dispose();
@@ -81,7 +88,7 @@ public class GameScreen extends ScreenAdapter {
         // This texture is provided by the library, no need to have it in your assets.
         brdfLUT = new Texture(Gdx.files.classpath("net/mgsx/gltf/shaders/brdfLUT.png"));
 
-        sceneManager.setAmbientLight(0.5f);
+        sceneManager.setAmbientLight(0.2f);
         sceneManager.environment.set(new PBRTextureAttribute(PBRTextureAttribute.BRDFLUTTexture, brdfLUT));
         sceneManager.environment.set(PBRCubemapAttribute.createSpecularEnv(specularCubemap));
         sceneManager.environment.set(PBRCubemapAttribute.createDiffuseEnv(diffuseCubemap));

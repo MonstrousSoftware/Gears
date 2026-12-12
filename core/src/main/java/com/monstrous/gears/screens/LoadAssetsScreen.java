@@ -24,7 +24,8 @@ public class LoadAssetsScreen extends ScreenAdapter {
     private final Main game;
     private Stage stage;
     private Skin skin;
-    private Texture texture;
+    private Texture textureLogo;
+    private Texture textureText;
     private Label prompt;
     private float timer;
 
@@ -39,18 +40,23 @@ public class LoadAssetsScreen extends ScreenAdapter {
         skin = new Skin(Gdx.files.internal("skin/khronos.json"));
         stage = new Stage(new ScreenViewport());
 
-        texture =  new Texture(Gdx.files.internal("images/monstrous.png"));
-        Image logo = new Image( new TextureRegion(texture));
+        textureLogo =  new Texture(Gdx.files.internal("images/monstrous.png"));
+        Image logo = new Image( new TextureRegion(textureLogo));
+
+        textureText =  new Texture(Gdx.files.internal("images/monstrous-software-presents.png"));
 
         prompt = new Label("Continue",skin, "default");
         prompt.setColor(Color.DARK_GRAY);
         prompt.setVisible(false);
 
+        Table ms = new Table();
+        ms.add(logo).pad(10).row();
+        ms.add(new Image(new TextureRegion(textureText))).pad(10);
+
         Table screenTable = new Table();
         screenTable.setFillParent(true);
-        screenTable.add(logo).pad(10).row();
-        //screenTable.add(progressBar).row();
-        screenTable.add(prompt).pad(60);
+        screenTable.add(ms).pad(10).expandY().row();
+        screenTable.add(prompt).bottom().pad(60);
         screenTable.pack();
 
         stage.addActor(screenTable);
@@ -67,7 +73,7 @@ public class LoadAssetsScreen extends ScreenAdapter {
 
             prompt.setVisible(true);
             timer += deltaTime;
-            if((timer > 2f && Gdx.app.getType() != Application.ApplicationType.WebGL)       // force an input for web client before proceeding
+            if((timer > 4f && Gdx.app.getType() != Application.ApplicationType.WebGL)       // force an input for web client before proceeding
                 ||  Gdx.input.isKeyJustPressed(Input.Keys.ANY_KEY)
                 ||  Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)
                 ||  Gdx.input.isTouched()){
@@ -97,7 +103,8 @@ public class LoadAssetsScreen extends ScreenAdapter {
     public void dispose() {
         stage.dispose();
         skin.dispose();
-        texture.dispose();
+        textureLogo.dispose();
+        textureText.dispose();
     }
 
 }

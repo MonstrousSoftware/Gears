@@ -12,12 +12,12 @@ This project was generated with a template including simple application launcher
 
 
 to do:
-- end screen
-- gears price
+- end screen - done
+- gears price - ....
 - tool tips
-- sky box
-- lock water fuel
+- sky box - done
+- lock water fuel - done
 - move axle or more gears
 - mosaic
-- load screen
-- z fighting  done
+- load screen  - done
+- z fighting  - done

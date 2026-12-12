@@ -13,14 +13,21 @@ CaesarDressing-Regular
   index: -1
 CaesarDressing-Regular(1)
   rotate: false
-  xy: 1, 234
+  xy: 1, 176
   size: 505, 148
   orig: 505, 148
   offset: 0, 0
   index: -1
+Roboto-Regular
+  rotate: false
+  xy: 1, 326
+  size: 506, 56
+  orig: 506, 56
+  offset: 0, 0
+  index: -1
 button
   rotate: false
-  xy: 1, 170
+  xy: 1, 112
   size: 185, 62
   split: 19, 21, 23, 23
   orig: 185, 62
@@ -28,9 +35,17 @@ button
   index: -1
 buttonDown
   rotate: false
-  xy: 1, 106
+  xy: 1, 48
   size: 185, 62
   split: 19, 18, 23, 19
   orig: 185, 62
+  offset: 0, 0
+  index: -1
+tooltip
+  rotate: false
+  xy: 188, 134
+  size: 58, 40
+  split: 4, 4, 4, 5
+  orig: 58, 40
   offset: 0, 0
   index: -1

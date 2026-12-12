@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
+import com.monstrous.gears.Main;
 import net.mgsx.gltf.loaders.gltf.GLTFLoader;
 import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneAsset;
@@ -39,14 +40,14 @@ public class World implements Disposable {
     public World(String modelFileName) {
         gameObjects = new Array<>();
         sceneAsset = new GLTFLoader().load(Gdx.files.internal(modelFileName));
-        for(Node node : sceneAsset.scene.model.nodes){  // print some debug info
-            Gdx.app.log("Node ", node.id);
-        }
+//        for(Node node : sceneAsset.scene.model.nodes){  // print some debug info
+//            Gdx.app.log("Node ", node.id);
+//        }
         rotators = new Array<>();
         sliders = new Array<>();
         connectors = new Array<>();
 
-        souls = 1000;
+        souls = Main.DEBUG ? 1000 : 0;
         years = 0;
         water = 0;
         fuel = 0;
@@ -127,7 +128,7 @@ public class World implements Disposable {
             engineSpeed = 1f;
         move(deltaTime * engineSpeed);
         float gameTimePassed = populator.zodiacRotator.revolutions - years;
-        years = populator.zodiacRotator.revolutions + 999;
+        years = populator.zodiacRotator.revolutions;
 
         timeToNextSoul -= gameTimePassed;
         if(timeToNextSoul < 0f){
@@ -160,7 +161,7 @@ public class World implements Disposable {
     }
 
     public void buyGears(){
-        int cost = COST_GEARS;
+        int cost = numGears * COST_GEARS;
         if(souls >= cost && numGears < MAX_GEARS) {
             souls-=cost;
             populator.addGears(numGears, this, rotators);

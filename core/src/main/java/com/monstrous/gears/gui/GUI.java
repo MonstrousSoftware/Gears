@@ -4,10 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
@@ -76,17 +73,20 @@ public class GUI implements Disposable {
 
         // stats table
         Table stats = new Table();
-        stats.add(new Label("Water: ", skin)).pad(5);
-        stats.add(waterLabel).width(20).pad(5);
-        stats.add(new Label("/ 10", skin)).pad(5).left().row();
-        stats.add(new Label("Fuel: ", skin)).pad(5);
-        stats.add(fuelLabel).width(20).pad(5);
-        stats.add(new Label("/ 10", skin)).pad(5).left().row();
-        stats.add(new Label("Engine: ", skin)).pad(5);
-        stats.add(powerLabel).width(30).pad(5);
-        stats.add(new Label(" %", skin)).pad(5).left().row();
+        if(world.haveEngine) {
+            stats.add(new Label("Water: ", skin)).pad(5);
+            stats.add(waterLabel).width(20).pad(5);
+            stats.add(new Label("/ 10", skin)).pad(5).left().row();
+            stats.add(new Label("Fuel: ", skin)).pad(5);
+            stats.add(fuelLabel).width(20).pad(5);
+            stats.add(new Label("/ 10", skin)).pad(5).left().row();
+            stats.add(new Label("Engine: ", skin)).pad(5);
+            stats.add(powerLabel).width(30).pad(5);
+            stats.add(new Label(" %", skin)).pad(5).left().row();
+        }
 
-        screenTable.add(stats).pad(20).top();
+
+        screenTable.add(stats).bottom().pad(20);
 
         screenTable.add(endLabel).expandY();
 
@@ -96,8 +96,10 @@ public class GUI implements Disposable {
         // Button bar
         Table buttons = new Table();
         buttons.add(buttonTurn);
-        buttons.add(buttonWater);
-        buttons.add(buttonFuel);
+        if(world.haveEngine) {
+            buttons.add(buttonWater);
+            buttons.add(buttonFuel);
+        }
         if(!world.haveEngine)
             buttons.add(buttonEngine);
         if(world.numGears < World.MAX_GEARS)
@@ -114,10 +116,24 @@ public class GUI implements Disposable {
 
     private void makeButtons(){
         buttonTurn = new TextButton("Turn", skin);
+        TextTooltip tip = new TextTooltip("Hold the button down to turn the crank.", skin);
+        buttonTurn.addListener(tip);
+
         buttonWater = new TextButton("Buy Water", skin);
+        tip = new TextTooltip("Water for the steam engine. 1 soul per liter.", skin);
+        buttonWater.addListener(tip);
+
         buttonFuel = new TextButton("Buy Fuel", skin);
+        tip = new TextTooltip("Fuel for the steam engine. 10 souls per liter.", skin);
+        buttonFuel.addListener(tip);
+
         buttonEngine = new TextButton("Buy Engine", skin);
+        tip = new TextTooltip("Buy a steam engine to turn the crank (50 souls). An engine needs water and fuel to run.", skin);
+        buttonEngine.addListener(tip);
+
         buttonGears = new TextButton("Buy Gears", skin);
+        tip = new TextTooltip("Extra gears make rotations faster.", skin);
+        buttonGears.addListener(tip);
 
         buttonTurn.addListener(new ChangeListener() {
             @Override
