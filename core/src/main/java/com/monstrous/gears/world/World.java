@@ -47,7 +47,7 @@ public class World implements Disposable {
         connectors = new Array<>();
 
         souls = 1000;
-        years = 1000;
+        years = 0;
         water = 0;
         fuel = 0;
         timeToNextSoul = 0.1f;
@@ -127,7 +127,7 @@ public class World implements Disposable {
             engineSpeed = 1f;
         move(deltaTime * engineSpeed);
         float gameTimePassed = populator.zodiacRotator.revolutions - years;
-        years = populator.zodiacRotator.revolutions  + 1000;
+        years = populator.zodiacRotator.revolutions + 999;
 
         timeToNextSoul -= gameTimePassed;
         if(timeToNextSoul < 0f){

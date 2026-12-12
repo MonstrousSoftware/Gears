@@ -20,4 +20,4 @@ to do:
 - move axle or more gears
 - mosaic
 - load screen
-- z fighting
+- z fighting  done

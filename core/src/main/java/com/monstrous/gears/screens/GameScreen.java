@@ -43,10 +43,6 @@ public class GameScreen extends ScreenAdapter {
 
         // set up world
         world = new World("models/gears.gltf");
-//        rotators = new Array<>();
-//        sliders = new Array<>();
-//        connectors = new Array<>();
-//        Populator.populate(world, rotators, sliders, connectors);
         sceneManager = new SceneManager();
 
         gui = new GUI(world, this);

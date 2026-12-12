@@ -1,6 +1,7 @@
 package com.monstrous.gears.gui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.monstrous.gears.screens.GameScreen;
@@ -20,6 +22,7 @@ public class GUI implements Disposable {
     private World world;
     private GameScreen screen;
     private Label soulsLabel, yearsLabel, fuelLabel, waterLabel, powerLabel;
+    private Label endLabel;
     private TextButton buttonTurn;
     private TextButton buttonWater;
     private TextButton buttonFuel;
@@ -38,6 +41,10 @@ public class GUI implements Disposable {
         fuelLabel = new Label("0", skin);
         waterLabel = new Label("0", skin);
         powerLabel = new Label("0", skin);
+
+        endLabel = new Label("", skin);
+        endLabel.setColor(Color.GOLD);
+        endLabel.setAlignment(Align.center);
         makeButtons();
     }
 
@@ -79,8 +86,11 @@ public class GUI implements Disposable {
         stats.add(powerLabel).width(30).pad(5);
         stats.add(new Label(" %", skin)).pad(5).left().row();
 
-        screenTable.add(stats).pad(20).top().row();
+        screenTable.add(stats).pad(20).top();
 
+        screenTable.add(endLabel).expandY();
+
+        screenTable.row();
 
 
         // Button bar
@@ -94,14 +104,12 @@ public class GUI implements Disposable {
             buttons.add(buttonGears);
 
 
-        screenTable.add(buttons).colspan(3).bottom().expandY();
+        screenTable.add(buttons).colspan(3).bottom();
 
         //screenTable.add().bottom().left().expandY();
 
         stage.addActor(screenTable);
     }
-
-
 
 
     private void makeButtons(){
@@ -163,6 +171,9 @@ public class GUI implements Disposable {
         waterLabel.setText((int) world.water);
         fuelLabel.setText((int) world.fuel);
         powerLabel.setText((int) (world.engineSpeed * 100));
+
+        if(world.years > 1000)
+            endLabel.setText(TEXT);
     }
 
     public void render(float deltaTime) {
@@ -181,4 +192,6 @@ public class GUI implements Disposable {
         stage.dispose();
         skin.dispose();
     }
+
+    public String TEXT = "AND SO THE STARS GLIDE\nFOREVER MORE ACROSS THE SKY\nWHILE THE WORLD PROGRESSES\nAND MORE SOULS PERISH\nAS KHRONOS LABOURS\nINTO ETERNITY.";
 }
