@@ -7,6 +7,7 @@ import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.shaders.DepthShader;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
@@ -20,6 +21,9 @@ import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
 import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneManager;
 import net.mgsx.gltf.scene3d.scene.SceneSkybox;
+import net.mgsx.gltf.scene3d.shaders.PBRDepthShaderProvider;
+import net.mgsx.gltf.scene3d.shaders.PBRShaderConfig;
+import net.mgsx.gltf.scene3d.shaders.PBRShaderProvider;
 import net.mgsx.gltf.scene3d.utils.EnvironmentUtil;
 import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 
@@ -47,7 +51,23 @@ public class GameScreen extends ScreenAdapter {
 
         // set up world
         world = new World("models/gears.gltf");
-        sceneManager = new SceneManager();
+
+        PBRShaderConfig colorConfig = new PBRShaderConfig();
+
+        colorConfig.numDirectionalLights = 1;
+        colorConfig.numPointLights = 0;
+        colorConfig.numSpotLights = 0;
+        colorConfig.numBones = 0;
+
+        DepthShader.Config depthConfig= new DepthShader.Config();
+        depthConfig.numBones = 0;
+
+        sceneManager = new SceneManager(
+            new PBRShaderProvider(colorConfig),
+            new PBRDepthShaderProvider(depthConfig)
+        );
+
+        //sceneManager = new SceneManager();
 
         gui = new GUI(world, this);
 
@@ -120,6 +140,7 @@ public class GameScreen extends ScreenAdapter {
 
 
     public void refresh() {
+        System.out.println("refresh scenes");
         sceneManager.getRenderableProviders().clear();        // remove all scenes
 
         // add scene for each game object
@@ -128,6 +149,7 @@ public class GameScreen extends ScreenAdapter {
             Scene scene = world.getGameObject(i).scene;
             sceneManager.addScene(scene);
         }
+        world.setClean();
     }
 
 

@@ -24,3 +24,9 @@ to do:
 - particle effects
 - - button click
 - camera rotation is jerky?
+
+- 
+- Performance?
+- LWJGL3 gets 30 fps on integrated intel (300 without SceneManager.render()
+- web js : 20fps
+- This is with 8 scenes

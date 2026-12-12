@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.monstrous.gears.Main;
 import com.monstrous.gears.screens.GameScreen;
 import com.monstrous.gears.world.World;
 
@@ -22,6 +23,7 @@ public class GUI implements Disposable {
     private GameScreen screen;
     private Label soulsLabel, yearsLabel, fuelLabel, waterLabel, powerLabel;
     private Label endLabel;
+    private Label fpsLabel;
     private TextButton buttonTurn;
     private TextButton buttonWater;
     private TextButton buttonFuel;
@@ -43,6 +45,7 @@ public class GUI implements Disposable {
         fuelLabel = new Label("0", skin);
         waterLabel = new Label("0", skin);
         powerLabel = new Label("0", skin);
+        fpsLabel = new Label("0", skin);
 
         endLabel = new Label("", skin);
         endLabel.setColor(Color.GOLD);
@@ -91,6 +94,8 @@ public class GUI implements Disposable {
             stats.add(powerLabel).width(30).pad(5);
             stats.add(new Label(" %", skin)).pad(5).left().row();
         }
+        stats.add(fpsLabel).width(30).pad(5);
+        stats.add(new Label(" FPS", skin)).pad(5).left().row();
 
 
         screenTable.add(stats).bottom().pad(20);
@@ -114,8 +119,6 @@ public class GUI implements Disposable {
 
 
         screenTable.add(buttons).colspan(3).bottom();
-
-        //screenTable.add().bottom().left().expandY();
 
         stage.addActor(screenTable);
     }
@@ -200,6 +203,9 @@ public class GUI implements Disposable {
         waterLabel.setText((int) world.water);
         fuelLabel.setText((int) world.fuel);
         powerLabel.setText((int) (world.engineSpeed * 100));
+
+        if(Main.DEBUG)
+            fpsLabel.setText(Gdx.graphics.getFramesPerSecond());
 
         if(world.years > 1000)
             endLabel.setText(TEXT);

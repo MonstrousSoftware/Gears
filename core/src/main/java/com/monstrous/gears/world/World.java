@@ -66,6 +66,10 @@ public class World implements Disposable {
         return isDirty;
     }
 
+    public void setClean(){
+        isDirty = false;
+    }
+
     public void clear() {
         gameObjects.clear();
         isDirty = true;
