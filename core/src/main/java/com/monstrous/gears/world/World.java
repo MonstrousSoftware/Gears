@@ -36,6 +36,7 @@ public class World implements Disposable {
     private Array<ConnectingRod> connectors;
     private Populator populator;
     public float engineSpeed;
+    public float gameTime;
 
     public World(String modelFileName) {
         gameObjects = new Array<>();
@@ -55,6 +56,7 @@ public class World implements Disposable {
         haveEngine = false;
         numGears = 1;
         engineSpeed = 0;
+        gameTime = 0;
 
         populator = new Populator();
         populator.populate(this, rotators, sliders, connectors);
@@ -95,6 +97,7 @@ public class World implements Disposable {
     }
 
     public void move(float deltaRotation){
+        gameTime += deltaRotation;
         for(Rotator r : rotators){
             r.update(deltaRotation);
         }

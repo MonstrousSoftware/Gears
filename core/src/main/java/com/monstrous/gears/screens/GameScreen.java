@@ -149,7 +149,8 @@ public class GameScreen extends ScreenAdapter {
             polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
             cameraDistance = 40f + 260f*alpha;
         }
-        camera.position.setFromSpherical(0.1f*time * MathUtils.PI / 4, polarAngle).scl(cameraDistance);
+        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
+        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
         float y = camera.position.z;
         camera.position.z = camera.position.y;
         camera.position.y = y;
