@@ -94,8 +94,10 @@ public class GUI implements Disposable {
             stats.add(powerLabel).width(30).pad(5);
             stats.add(new Label(" %", skin)).pad(5).left().row();
         }
-        stats.add(fpsLabel).width(30).pad(5);
-        stats.add(new Label(" FPS", skin)).pad(5).left().row();
+        if(Main.DEBUG) {
+            stats.add(fpsLabel).width(30).pad(5);
+            stats.add(new Label(" FPS", skin)).pad(5).left().row();
+        }
 
 
         screenTable.add(stats).bottom().pad(20);
