@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.monstrous.gears.screens.GameScreen;
 import com.monstrous.gears.world.World;
@@ -29,7 +30,8 @@ public class GUI implements Disposable {
     public GUI(World world, GameScreen screen) {
         this.world = world;
         this.screen = screen;
-        stage = new Stage(new ScreenViewport());
+        //stage = new Stage(new ScreenViewport());
+        stage = new Stage(new ExtendViewport(1280, 960));
         skin = new Skin(Gdx.files.internal("skin/khronos.json"));
         //skin = Main.assets.skin;
 

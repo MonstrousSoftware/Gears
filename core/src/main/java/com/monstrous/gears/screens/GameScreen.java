@@ -14,6 +14,7 @@ import com.monstrous.gears.gui.GUI;
 import com.monstrous.gears.world.*;
 import net.mgsx.gltf.scene3d.attributes.FogAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
+import net.mgsx.gltf.scene3d.attributes.PBRFloatAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRTextureAttribute;
 import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
 import net.mgsx.gltf.scene3d.scene.Scene;
@@ -69,8 +70,9 @@ public class GameScreen extends ScreenAdapter {
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
         light.direction.set(1, -3, 1).nor();
-        light.intensity = 2f;
+        light.intensity = 5f;
         sceneManager.environment.add(light);
+        sceneManager.environment.set(new PBRFloatAttribute(PBRFloatAttribute.ShadowBias, 1.0f / 256.0f));
 
 
         // setup quick IBL (image based lighting)

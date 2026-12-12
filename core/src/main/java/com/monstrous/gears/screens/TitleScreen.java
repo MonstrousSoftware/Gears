@@ -40,7 +40,7 @@ public class TitleScreen extends ScreenAdapter {
         Image logo = new Image( new TextureRegion(texture));
 
         button = new TextButton("Continue",skin, "default");
-        button.setVisible(false);
+        //button.setVisible(false);
 
         button.addListener(new ChangeListener() {
             @Override
@@ -51,11 +51,14 @@ public class TitleScreen extends ScreenAdapter {
 
         Table screenTable = new Table();
         screenTable.setFillParent(true);
-        screenTable.add(logo).pad(10).row();
-        screenTable.add(button).height(100).pad(20);
+        screenTable.add(logo).width(stage.getWidth()).height(stage.getHeight());
         screenTable.pack();
-
         stage.addActor(screenTable);
+
+        Table screenTable2 = new Table();
+        screenTable2.setFillParent(true);
+        screenTable2.add(button).height(100).pad(20).bottom().expandY();
+        stage.addActor(screenTable2);
 
 
         timer = 0;
@@ -68,8 +71,8 @@ public class TitleScreen extends ScreenAdapter {
 
         timer += deltaTime;
 
-        if(timer > 2f)
-            button.setVisible(true);
+//        if(timer > 2f)
+//            button.setVisible(true);
 
         ScreenUtils.clear(Color.BLACK);
         stage.act(deltaTime);

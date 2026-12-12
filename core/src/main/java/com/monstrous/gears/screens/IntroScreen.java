@@ -55,11 +55,16 @@ public class IntroScreen extends ScreenAdapter {
 
         Table screenTable = new Table();
         screenTable.setFillParent(true);
-        screenTable.add(logo).pad(10).row();
-        screenTable.add(button).height(100).pad(20);
+        screenTable.add(logo).width(stage.getWidth()).height(stage.getHeight());
+        //screenTable.add(button).height(100).pad(20);
         screenTable.pack();
 
         stage.addActor(screenTable);
+
+        Table screenTable2 = new Table();
+        screenTable2.setFillParent(true);
+        screenTable2.add(button).height(100).pad(20).bottom().expandY();
+        stage.addActor(screenTable2);
 
 
         timer = 0;

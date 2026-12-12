@@ -14,10 +14,13 @@ This project was generated with a template including simple application launcher
 to do:
 - end screen - done
 - gears price - ....
-- tool tips
+- tool tips - done
 - sky box - done
 - lock water fuel - done
 - move axle or more gears
 - mosaic
 - load screen  - done
 - z fighting  - done
+- particle effects
+- - button click
+- camera rotation is jerky?
