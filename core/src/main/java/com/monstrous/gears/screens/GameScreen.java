@@ -3,6 +3,7 @@ package com.monstrous.gears.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
@@ -18,6 +19,7 @@ import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
 import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneManager;
 import net.mgsx.gltf.scene3d.scene.SceneSkybox;
+import net.mgsx.gltf.scene3d.utils.EnvironmentUtil;
 import net.mgsx.gltf.scene3d.utils.IBLBuilder;
 
 /** First screen of the application. Displayed after the application is created. */
@@ -73,7 +75,12 @@ public class GameScreen extends ScreenAdapter {
 
         // setup quick IBL (image based lighting)
         IBLBuilder iblBuilder = IBLBuilder.createOutdoor(light);
-        environmentCubemap = iblBuilder.buildEnvMap(1024);
+//        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
+//            "textures/environment/environment_", ".png", EnvironmentUtil.FACE_NAMES_NEG_POS);
+        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
+            "skybox/26-07-17-18-42-51_", ".png", EnvironmentUtil.FACE_NAMES_FULL);
+
+        //environmentCubemap = iblBuilder.buildEnvMap(1024);
         diffuseCubemap = iblBuilder.buildIrradianceMap(256);
         specularCubemap = iblBuilder.buildRadianceMap(10);
         iblBuilder.dispose();
