@@ -36,7 +36,7 @@ public class TitleScreen extends ScreenAdapter {
         stage = new Stage(new ScreenViewport());
         Gdx.input.setInputProcessor(stage);
 
-        texture =  new Texture(Gdx.files.internal("images/The Trials of Khronos2T.jpg"));
+        texture =  new Texture(Gdx.files.internal("images/title.jpg"));
         Image logo = new Image( new TextureRegion(texture));
 
         button = new TextButton("Continue",skin, "default");
