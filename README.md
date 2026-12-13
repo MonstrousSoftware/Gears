@@ -22,11 +22,14 @@ to do:
 - load screen  - done
 - z fighting  - done
 - particle effects
-- - button click
+- - button click - done
 - camera rotation is jerky?
+- compress skybox textures
 
 - 
 - Performance?
 - LWJGL3 gets 30 fps on integrated intel (300 without SceneManager.render()
 - web js : 20fps
 - This is with 8 scenes
+
+

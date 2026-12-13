@@ -41,9 +41,9 @@ public class World implements Disposable {
     public World(String modelFileName) {
         gameObjects = new Array<>();
         sceneAsset = new GLTFLoader().load(Gdx.files.internal(modelFileName));
-//        for(Node node : sceneAsset.scene.model.nodes){  // print some debug info
-//            Gdx.app.log("Node ", node.id);
-//        }
+        for(Node node : sceneAsset.scene.model.nodes){  // print some debug info
+            Gdx.app.log("Node ", node.id);
+        }
         rotators = new Array<>();
         sliders = new Array<>();
         connectors = new Array<>();

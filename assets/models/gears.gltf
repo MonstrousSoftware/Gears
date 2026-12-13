@@ -23,7 +23,9 @@
 				7,
 				8,
 				9,
-				10
+				10,
+				11,
+				12
 			]
 		}
 	],
@@ -141,6 +143,34 @@
 			"translation":[
 				0,
 				-3.4745113849639893,
+				0
+			]
+		},
+		{
+			"mesh":11,
+			"name":"groundGear",
+			"scale":[
+				1,
+				0.7368863224983215,
+				1
+			],
+			"translation":[
+				0,
+				0.7895720601081848,
+				0
+			]
+		},
+		{
+			"mesh":12,
+			"name":"tallGear",
+			"scale":[
+				1,
+				3.921185255050659,
+				1
+			],
+			"translation":[
+				0,
+				3.9888386726379395,
 				0
 			]
 		}
@@ -267,6 +297,19 @@
 				},
 				"metallicFactor":0.17272727191448212,
 				"roughnessFactor":0.48181816935539246
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"brass",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.8000000715255737,
+					0.49822932481765747,
+					0.019622912630438805,
+					1
+				],
+				"roughnessFactor":0.8804347515106201
 			}
 		}
 	],
@@ -499,6 +542,34 @@
 					"material":1
 				}
 			]
+		},
+		{
+			"name":"Cylinder.015",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":79,
+						"TEXCOORD_0":80,
+						"NORMAL":81
+					},
+					"indices":82,
+					"material":8
+				}
+			]
+		},
+		{
+			"name":"Cylinder.016",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":83,
+						"TEXCOORD_0":84,
+						"NORMAL":85
+					},
+					"indices":82,
+					"material":8
+				}
+			]
 		}
 	],
 	"textures":[
@@ -647,7 +718,7 @@
 			"min":[
 				-1.1995785236358643,
 				-0.11678771674633026,
-				-1.46701180934906
+				-1.4670116901397705
 			],
 			"type":"VEC3"
 		},
@@ -674,14 +745,14 @@
 			"componentType":5126,
 			"count":4,
 			"max":[
-				-0.27410250902175903,
-				0.015704263001680374,
-				0.7390681505203247
+				0.013736963272094727,
+				0.013371899724006653,
+				1.181746244430542
 			],
 			"min":[
-				-0.5349671244621277,
-				0.015704263001680374,
-				0.4791242778301239
+				-0.20720776915550232,
+				-0.06983641535043716,
+				1.0175436735153198
 			],
 			"type":"VEC3"
 		},
@@ -1199,6 +1270,68 @@
 			"componentType":5123,
 			"count":414,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":79,
+			"componentType":5126,
+			"count":1579,
+			"max":[
+				0.9675179719924927,
+				1,
+				0.9675179719924927
+			],
+			"min":[
+				-0.9675179719924927,
+				-1,
+				-0.9675179719924927
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":80,
+			"componentType":5126,
+			"count":1579,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":81,
+			"componentType":5126,
+			"count":1579,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":82,
+			"componentType":5123,
+			"count":2868,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":83,
+			"componentType":5126,
+			"count":1579,
+			"max":[
+				0.9675179719924927,
+				1,
+				0.9675179719924927
+			],
+			"min":[
+				-0.9675179719924927,
+				-1,
+				-0.9675179719924927
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":84,
+			"componentType":5126,
+			"count":1579,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":85,
+			"componentType":5126,
+			"count":1579,
+			"type":"VEC3"
 		}
 	],
 	"bufferViews":[
@@ -1675,6 +1808,48 @@
 			"byteLength":828,
 			"byteOffset":455004,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":18948,
+			"byteOffset":455832,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":12632,
+			"byteOffset":474780,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":18948,
+			"byteOffset":487412,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":5736,
+			"byteOffset":506360,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":18948,
+			"byteOffset":512096,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":12632,
+			"byteOffset":531044,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":18948,
+			"byteOffset":543676,
+			"target":34962
 		}
 	],
 	"samplers":[
@@ -1685,7 +1860,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":455832,
+			"byteLength":562624,
 			"uri":"gears.bin"
 		}
 	]

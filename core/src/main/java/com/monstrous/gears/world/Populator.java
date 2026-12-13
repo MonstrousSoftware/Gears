@@ -9,6 +9,7 @@ public class Populator {
 
     private Rotator crankRotator;
     public Rotator zodiacRotator;
+    public Rotator tallGear;
 
     public void populate(World world, Array<Rotator> rotators, Array<Slider> sliders, Array<ConnectingRod> connectors) {
         world.clear();
@@ -29,24 +30,36 @@ public class Populator {
         crankRotator.axis = 0;
         rotators.add(crankRotator);
 
-        GameObject z = world.spawnObject("zodiacInner", new Vector3(0,0,0));
+        float zodiacX = 8f * 1.5f;
+        GameObject z = world.spawnObject("zodiacInner", new Vector3(zodiacX,0,0));
         zodiacRotator = new Rotator(z, ratio);
         rotators.add(zodiacRotator);
-        world.spawnObject("zodiacOuter", new Vector3(0,0,0));
+        world.spawnObject("zodiacOuter", new Vector3(zodiacX,0,0));
 
+
+
+        for(int i = 1; i < 9; i++)
+            addGroundGear(world, rotators, i % 2 == 0 ? ratio : -ratio, 1.5f * i );
+        GameObject tg = world.spawnObject("tallGear", new Vector3(1.5f,0,0));
+        tallGear = new Rotator(tg, ratio);
+        rotators.add(tallGear);
 
         addGears(0, world, rotators);
         setGearing(1);
     }
 
     private void addSpindle(World world, Array<Rotator> rotators, float height, float ratio, float x){
-
         GameObject g1 = world.spawnObject("rod", new Vector3(x,0,0));
         GameObject g2 = world.spawnObject("gear10", new Vector3(x,height,0));
         GameObject g3 = world.spawnObject("gear20", new Vector3(x,height+GEAR_DY,0));
         rotators.add(new Rotator(g1, ratio));
         rotators.add(new Rotator(g2, ratio));
         rotators.add(new Rotator(g3, ratio));
+    }
+
+    private void addGroundGear(World world, Array<Rotator> rotators,  float ratio, float x){
+        GameObject g1 = world.spawnObject("groundGear", new Vector3(x,0,0));
+        rotators.add(new Rotator(g1, ratio));
     }
 
     public void addEngine(World world,  Array<Slider> sliders, Array<ConnectingRod> connectors){
@@ -77,6 +90,10 @@ public class Populator {
         }
 
         addSpindle(world, rotators, ht, ratio, x);
+
+        x += 1.5f;
+        tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, 0, 0);
+        tallGear.ratio = -ratio;
     }
 
     public void setGearing(int numGears){
