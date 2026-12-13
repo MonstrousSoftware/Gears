@@ -30,7 +30,18 @@ gdxTeaVM {
   assets.from(rootProject.files('assets'))
 
   /// You can add additional classes or packages that need reflection here.
-  //reflection.add("com.monstrous.gears.reflect")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.batches.BillboardParticleBatch")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.ParticleEffect")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.emitters.RegularEmitter")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.RegionInfluencer")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.SpawnInfluencer")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.ColorInfluencer")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.ScaleInfluencer")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.DynamicsInfluencer")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.DynamicsModifier")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.renderers.BillboardRenderer")
+
+
 
   webDefaults {
     mainClass.set("com.monstrous.gears.teavm.TeaVMLauncher")

@@ -6,7 +6,7 @@ import com.monstrous.gears.screens.LoadAssetsScreen;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends Game {
-    static public boolean DEBUG = true;
+    static public boolean DEBUG = false;
 
     @Override
     public void create() {
@@ -14,6 +14,5 @@ public class Main extends Game {
             setScreen(new GameScreen());
         else
             setScreen(new LoadAssetsScreen(this));
-
-    }
+       }
 }

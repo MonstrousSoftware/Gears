@@ -133,7 +133,7 @@ public class GameScreen extends ScreenAdapter {
         music.play();
 
         particleEffects = new ParticleEffects(camera);
-        steamRevolution = -1;
+        steamRevolution = 0;
         steamPosition = new Vector3(-3.5f, 7f, -15.5f);
     }
 
@@ -178,21 +178,21 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-//        float cameraDistance = 20f + world.years/50f;
-//        float polarAngle = MathUtils.PI / 3;
-//        if(world.years > 1000){
-//            float alpha = Math.min((world.years-1000)/300f, 1.0f);
-//            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
-//            cameraDistance = 40f + 260f*alpha;
-//        }
-//        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
-//        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
-//        float y = camera.position.z;
-//        camera.position.z = camera.position.y;
-//        camera.position.y = y;
-//        camera.up.set(Vector3.Y);
-//        camera.lookAt(Vector3.Zero);
-//        camera.update();
+        float cameraDistance = 20f + world.years/50f;
+        float polarAngle = MathUtils.PI / 3;
+        if(world.years > 1000){
+            float alpha = Math.min((world.years-1000)/300f, 1.0f);
+            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
+            cameraDistance = 40f + 260f*alpha;
+        }
+        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
+        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
+        float y = camera.position.z;
+        camera.position.z = camera.position.y;
+        camera.position.y = y;
+        camera.up.set(Vector3.Y);
+        camera.lookAt(Vector3.Zero);
+        camera.update();
 
         // render
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
