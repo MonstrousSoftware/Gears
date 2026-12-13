@@ -6,10 +6,12 @@ import com.badlogic.gdx.utils.Array;
 public class Populator {
     public static float BASE_RATIO = 0.7f;
     public static float GEAR_DY = 0.3f; // distance between 2 gears on a spindle
+    public static int MAX_SPINDLES = 8;
 
     private Rotator crankRotator;
     public Rotator zodiacRotator;
     public Rotator tallGear;
+    public Rotator[] groundGears = new Rotator[MAX_SPINDLES+1];
 
     public void populate(World world, Array<Rotator> rotators, Array<Slider> sliders, Array<ConnectingRod> connectors) {
         world.clear();
@@ -30,7 +32,7 @@ public class Populator {
         crankRotator.axis = 0;
         rotators.add(crankRotator);
 
-        float zodiacX = 8f * 1.5f;
+        float zodiacX = MAX_SPINDLES * 1.5f;
         GameObject z = world.spawnObject("zodiacInner", new Vector3(zodiacX,0,0));
         zodiacRotator = new Rotator(z, ratio);
         rotators.add(zodiacRotator);
@@ -38,8 +40,8 @@ public class Populator {
 
 
 
-        for(int i = 1; i < 9; i++)
-            addGroundGear(world, rotators, i % 2 == 0 ? ratio : -ratio, 1.5f * i );
+        for(int i = 0; i <= MAX_SPINDLES; i++)
+            addGroundGear(i, world, rotators, ratio );
         GameObject tg = world.spawnObject("tallGear", new Vector3(1.5f,0,0));
         tallGear = new Rotator(tg, ratio);
         rotators.add(tallGear);
@@ -57,9 +59,12 @@ public class Populator {
         rotators.add(new Rotator(g3, ratio));
     }
 
-    private void addGroundGear(World world, Array<Rotator> rotators,  float ratio, float x){
+    private void addGroundGear(int index, World world, Array<Rotator> rotators,  float ratio){
+        ratio = index % 2 == 0 ? ratio : -ratio;
+        float x = 1.5f * index;
         GameObject g1 = world.spawnObject("groundGear", new Vector3(x,0,0));
-        rotators.add(new Rotator(g1, ratio));
+        groundGears[index] = new Rotator(g1, ratio);
+        rotators.add( groundGears[index] );
     }
 
     public void addEngine(World world,  Array<Slider> sliders, Array<ConnectingRod> connectors){
@@ -91,12 +96,24 @@ public class Populator {
 
         addSpindle(world, rotators, ht, ratio, x);
 
+
         x += 1.5f;
-        tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, 0, 0);
-        tallGear.ratio = -ratio;
+        ratio = -ratio;
+        GameObject g1 = world.spawnObject("rod", new Vector3(x,0,0));
+        rotators.add(new Rotator(g1, ratio));
+        tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, ht, 0);
+        tallGear.ratio = ratio;
+
+        world.removeObject(groundGears[gearIndex].gameObject);
+
+        for(int i = gearIndex+1; i <= MAX_SPINDLES; i++)
+        {
+            ratio *= -1;
+            groundGears[i].ratio = ratio;
+        }
     }
 
     public void setGearing(int numGears){
-        zodiacRotator.ratio = BASE_RATIO * (float)Math.pow(2.0, numGears-1);
+        zodiacRotator.ratio = -BASE_RATIO * (float)Math.pow(2.0, numGears-1);
     }
 }

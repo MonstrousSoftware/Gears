@@ -165,18 +165,18 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-//        float cameraDistance = 20f + world.years/50f;
-//        float polarAngle = MathUtils.PI / 3;
-//        if(world.years > 1000){
-//            float alpha = Math.min((world.years-1000)/100f, 1.0f);
-//            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
-//            cameraDistance = 40f + 260f*alpha;
-//        }
-//        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
-//        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
-//        float y = camera.position.z;
-//        camera.position.z = camera.position.y;
-//        camera.position.y = y;
+        float cameraDistance = 20f + world.years/50f;
+        float polarAngle = MathUtils.PI / 3;
+        if(world.years > 1000){
+            float alpha = Math.min((world.years-1000)/100f, 1.0f);
+            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
+            cameraDistance = 40f + 260f*alpha;
+        }
+        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
+        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
+        float y = camera.position.z;
+        camera.position.z = camera.position.y;
+        camera.position.y = y;
         camera.up.set(Vector3.Y);
         camera.lookAt(Vector3.Zero);
         camera.update();

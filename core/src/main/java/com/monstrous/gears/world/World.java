@@ -135,7 +135,7 @@ public class World implements Disposable {
             engineSpeed = 1f;
         move(deltaTime * engineSpeed);
         float gameTimePassed = populator.zodiacRotator.revolutions - years;
-        years = populator.zodiacRotator.revolutions;
+        years = Math.abs(populator.zodiacRotator.revolutions);
 
         timeToNextSoul -= gameTimePassed;
         if(timeToNextSoul < 0f){

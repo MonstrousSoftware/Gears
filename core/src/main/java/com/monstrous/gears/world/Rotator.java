@@ -20,7 +20,7 @@ public class Rotator {
 
     public void update(float deltaTime) {
         angle += 60f * ratio * deltaTime;
-        revolutions = angle / 360f;
+        revolutions = -angle / 360f;
         if(axis == 0)
             gameObject.scene.modelInstance.transform.rotate(Vector3.X, 60f * ratio * deltaTime);
         else if(axis == 1)
