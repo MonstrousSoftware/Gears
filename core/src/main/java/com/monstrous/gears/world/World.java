@@ -34,7 +34,7 @@ public class World implements Disposable {
     private Array<Rotator> rotators;
     private Array<Slider> sliders;
     private Array<ConnectingRod> connectors;
-    private Populator populator;
+    public Populator populator;
     public float engineSpeed;
     public float gameTime;
 

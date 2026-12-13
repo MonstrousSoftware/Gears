@@ -8,7 +8,7 @@ public class Populator {
     public static float GEAR_DY = 0.3f; // distance between 2 gears on a spindle
     public static int MAX_SPINDLES = 8;
 
-    private Rotator crankRotator;
+    public Rotator crankRotator;
     public Rotator zodiacRotator;
     public Rotator tallGear;
     public Rotator[] groundGears = new Rotator[MAX_SPINDLES+1];

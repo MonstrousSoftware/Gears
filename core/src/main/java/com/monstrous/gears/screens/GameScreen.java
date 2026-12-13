@@ -6,14 +6,13 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.shaders.DepthShader;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.monstrous.gears.ParticleEffects;
 import com.monstrous.gears.gui.GUI;
 import com.monstrous.gears.world.*;
-import net.mgsx.gltf.scene3d.attributes.FogAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRCubemapAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRFloatAttribute;
 import net.mgsx.gltf.scene3d.attributes.PBRTextureAttribute;
@@ -41,6 +40,9 @@ public class GameScreen extends ScreenAdapter {
     private CameraInputController camController;
     private World world;
     private Music music;
+    private ParticleEffects particleEffects;
+    private int steamRevolution;
+    private Vector3 steamPosition;
 
 
     static public final int shadowMapSize = 4096;
@@ -129,6 +131,10 @@ public class GameScreen extends ScreenAdapter {
         music.setLooping(true);
         music.setVolume(0.6f);
         music.play();
+
+        particleEffects = new ParticleEffects(camera);
+        steamRevolution = -1;
+        steamPosition = new Vector3(-3.5f, 7f, -15.5f);
     }
 
     @Override
@@ -158,6 +164,13 @@ public class GameScreen extends ScreenAdapter {
     public void render(float deltaTime) {
 
         world.update(deltaTime);
+        if(world.haveEngine) {
+            if ((int)world.populator.crankRotator.revolutions != steamRevolution) {
+                steamRevolution = (int)world.populator.crankRotator.revolutions;
+                particleEffects.addSteamBurst(steamPosition);
+            }
+        }
+        particleEffects.update(deltaTime);
         //move(deltaTime);
         time += deltaTime;
 
@@ -165,26 +178,28 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-        float cameraDistance = 20f + world.years/50f;
-        float polarAngle = MathUtils.PI / 3;
-        if(world.years > 1000){
-            float alpha = Math.min((world.years-1000)/300f, 1.0f);
-            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
-            cameraDistance = 40f + 260f*alpha;
-        }
-        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
-        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
-        float y = camera.position.z;
-        camera.position.z = camera.position.y;
-        camera.position.y = y;
-        camera.up.set(Vector3.Y);
-        camera.lookAt(Vector3.Zero);
-        camera.update();
+//        float cameraDistance = 20f + world.years/50f;
+//        float polarAngle = MathUtils.PI / 3;
+//        if(world.years > 1000){
+//            float alpha = Math.min((world.years-1000)/300f, 1.0f);
+//            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
+//            cameraDistance = 40f + 260f*alpha;
+//        }
+//        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
+//        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
+//        float y = camera.position.z;
+//        camera.position.z = camera.position.y;
+//        camera.position.y = y;
+//        camera.up.set(Vector3.Y);
+//        camera.lookAt(Vector3.Zero);
+//        camera.update();
 
         // render
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         sceneManager.update(deltaTime);
         sceneManager.render();
+
+        particleEffects.render(camera);
 
         gui.render(deltaTime);
     }
@@ -201,6 +216,7 @@ public class GameScreen extends ScreenAdapter {
         gui.dispose();
         world.dispose();
         music.dispose();
+        particleEffects.dispose();
 
     }
 }
