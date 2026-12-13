@@ -25,7 +25,8 @@
 				9,
 				10,
 				11,
-				12
+				12,
+				13
 			]
 		}
 	],
@@ -171,6 +172,15 @@
 			"translation":[
 				0,
 				0.02893209457397461,
+				0
+			]
+		},
+		{
+			"mesh":13,
+			"name":"support",
+			"translation":[
+				-1.7806490659713745,
+				-7.127838134765625,
 				0
 			]
 		}
@@ -568,6 +578,29 @@
 					},
 					"indices":82,
 					"material":8
+				}
+			]
+		},
+		{
+			"name":"Cylinder.013",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":86,
+						"TEXCOORD_0":87,
+						"NORMAL":88
+					},
+					"indices":11,
+					"material":1
+				},
+				{
+					"attributes":{
+						"POSITION":89,
+						"TEXCOORD_0":90,
+						"NORMAL":91
+					},
+					"indices":92,
+					"material":4
 				}
 			]
 		}
@@ -1332,6 +1365,68 @@
 			"componentType":5126,
 			"count":1579,
 			"type":"VEC3"
+		},
+		{
+			"bufferView":86,
+			"componentType":5126,
+			"count":100,
+			"max":[
+				0.09293247014284134,
+				6.929230690002441,
+				0.09293247759342194
+			],
+			"min":[
+				-0.09293275326490402,
+				2.5622949600219727,
+				-0.09293247759342194
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":87,
+			"componentType":5126,
+			"count":100,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":88,
+			"componentType":5126,
+			"count":100,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":89,
+			"componentType":5126,
+			"count":342,
+			"max":[
+				0.3409020006656647,
+				7.526719570159912,
+				0.3955323100090027
+			],
+			"min":[
+				-0.28416410088539124,
+				6.728956699371338,
+				-0.3999999761581421
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":90,
+			"componentType":5126,
+			"count":342,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":91,
+			"componentType":5126,
+			"count":342,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":92,
+			"componentType":5123,
+			"count":996,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -1850,6 +1945,48 @@
 			"byteLength":18948,
 			"byteOffset":543676,
 			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1200,
+			"byteOffset":562624,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":800,
+			"byteOffset":563824,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1200,
+			"byteOffset":564624,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4104,
+			"byteOffset":565824,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2736,
+			"byteOffset":569928,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4104,
+			"byteOffset":572664,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1992,
+			"byteOffset":576768,
+			"target":34963
 		}
 	],
 	"samplers":[
@@ -1860,7 +1997,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":562624,
+			"byteLength":578760,
 			"uri":"gears.bin"
 		}
 	]

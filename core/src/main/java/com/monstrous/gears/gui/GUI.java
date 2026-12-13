@@ -196,7 +196,7 @@ public class GUI implements Disposable {
         buttonWater.setDisabled(world.souls < World.COST_WATER);
         buttonFuel.setDisabled(world.souls < World.COST_FUEL);
         buttonEngine.setDisabled(world.souls < World.COST_ENGINE);
-        buttonGears.setDisabled(world.souls < World.COST_GEARS);
+        buttonGears.setDisabled(world.souls < world.nextGearCost());
 
         if(buttonTurn.isPressed())
             world.move(deltaTime*0.2f);

@@ -167,8 +167,12 @@ public class World implements Disposable {
         }
     }
 
+    public int nextGearCost(){
+        return numGears * COST_GEARS;
+    }
+
     public void buyGears(){
-        int cost = numGears * COST_GEARS;
+        int cost = nextGearCost();
         if(souls >= cost && numGears < MAX_GEARS) {
             souls-=cost;
             populator.addGears(numGears, this, rotators);

@@ -18,13 +18,13 @@ to do:
 - sky box - done
 - lock water fuel - done
 - move axle or more gears
-- mosaic
+- mosaic - done
 - load screen  - done
 - z fighting  - done
 - particle effects
 - - button click - done
 - camera rotation is jerky?
-- compress skybox textures
+- compress skybox textures - done
 
 - 
 - Performance?

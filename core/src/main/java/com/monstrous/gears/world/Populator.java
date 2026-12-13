@@ -27,6 +27,8 @@ public class Populator {
         r.axis = 0;
         rotators.add(r);
 
+        world.spawnObject("support", new Vector3(0,ht-0.5f,0));
+
         g = world.spawnObject("crank", new Vector3(0,ht-0.5f,0));
         crankRotator = new Rotator(g, ratio);
         crankRotator.axis = 0;
@@ -101,15 +103,16 @@ public class Populator {
         ratio = -ratio;
         GameObject g1 = world.spawnObject("rod", new Vector3(x,0,0));
         rotators.add(new Rotator(g1, ratio));
-        tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, ht, 0);
+        tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, ht+0.25f, 0);
         tallGear.ratio = ratio;
 
         world.removeObject(groundGears[gearIndex].gameObject);
 
         for(int i = gearIndex+1; i <= MAX_SPINDLES; i++)
         {
-            ratio *= -1;
+
             groundGears[i].ratio = ratio;
+            ratio *= -1;
         }
     }
 

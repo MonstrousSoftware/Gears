@@ -90,7 +90,7 @@ public class GameScreen extends ScreenAdapter {
         //light = new DirectionalLightEx();
         DirectionalLightEx light = new net.mgsx.gltf.scene3d.lights.DirectionalShadowLight(shadowMapSize, shadowMapSize)
             .setViewport(50,50,10,100);
-        light.direction.set(1, -3, 1).nor();
+        light.direction.set(0, -1, -3).nor();
         light.intensity = 5f;
         sceneManager.environment.add(light);
         sceneManager.environment.set(new PBRFloatAttribute(PBRFloatAttribute.ShadowBias, 1.0f / 256.0f));
@@ -101,7 +101,7 @@ public class GameScreen extends ScreenAdapter {
 //        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
 //            "textures/environment/environment_", ".png", EnvironmentUtil.FACE_NAMES_NEG_POS);
         environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
-            "skybox/26-07-17-18-42-51_", ".png", EnvironmentUtil.FACE_NAMES_FULL);
+            "skybox/26-07-17-18-42-51_", ".jpg", EnvironmentUtil.FACE_NAMES_FULL);
 
         //environmentCubemap = iblBuilder.buildEnvMap(1024);
         diffuseCubemap = iblBuilder.buildIrradianceMap(256);
@@ -168,7 +168,7 @@ public class GameScreen extends ScreenAdapter {
         float cameraDistance = 20f + world.years/50f;
         float polarAngle = MathUtils.PI / 3;
         if(world.years > 1000){
-            float alpha = Math.min((world.years-1000)/100f, 1.0f);
+            float alpha = Math.min((world.years-1000)/300f, 1.0f);
             polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
             cameraDistance = 40f + 260f*alpha;
         }
