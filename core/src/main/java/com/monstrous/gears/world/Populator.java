@@ -80,7 +80,7 @@ public class Populator {
         ConnectingRod rod = new ConnectingRod(g, crankRotator, s);
         connectors.add(rod);
 
-        world.spawnObject("engine", new Vector3(-3.5f,ht-0.5f,-13));
+        world.spawnObject("engine", new Vector3(-3.5f,ht-0.5f,-12.5f));
         rod.update();
     }
 

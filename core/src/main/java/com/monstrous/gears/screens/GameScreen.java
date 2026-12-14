@@ -47,6 +47,14 @@ public class GameScreen extends ScreenAdapter {
     private Vector3 steamPosition;
     private Vector3 firePosition;
     private boolean fireBurning;
+    private Music narration;
+    private Music steamHiss;
+    private Music fireSound;
+    private Music gearSound;
+    private Music gearStart;
+    private Music gearEnd;
+    private boolean playingGearSound;
+    private boolean gameFinished;
 
 
     static public final int shadowMapSize = 4096;
@@ -138,11 +146,24 @@ public class GameScreen extends ScreenAdapter {
 
         particleEffects = new ParticleEffects(camera);
         steamRevolution = 0;
-        steamPosition = new Vector3(-3.5f, 7f, -15.5f);
+        steamPosition = new Vector3(-3.5f, 7f, -15f);
 
-        firePosition = new Vector3(-3.5f,1,-13f);
+        firePosition = new Vector3(-3.5f,1,-12.5f);
         fireBurning = false;
 
+        gameFinished = false;
+
+        steamHiss = Gdx.audio.newMusic(Gdx.files.internal("sound/dragon-studio-steam-hissing-386157.mp3"));
+        fireSound = Gdx.audio.newMusic(Gdx.files.internal("sound/maxhammarback-fire-sound-efftect-21991.mp3"));
+        fireSound.setLooping(true);
+        gearSound = Gdx.audio.newMusic(Gdx.files.internal("sound/gears.mp3"));
+        gearSound.setLooping(true);
+        gearSound.setVolume(0.5f);
+        gearStart = Gdx.audio.newMusic(Gdx.files.internal("sound/gearsStart.mp3"));
+        gearEnd = Gdx.audio.newMusic(Gdx.files.internal("sound/gearsEnd.mp3"));
+        gearStart.setVolume(0.5f);
+        gearEnd.setVolume(0.5f);
+        playingGearSound = false;
     }
 
     @Override
@@ -176,18 +197,36 @@ public class GameScreen extends ScreenAdapter {
             if ((int)world.populator.crankRotator.revolutions != steamRevolution) {
                 steamRevolution = (int)world.populator.crankRotator.revolutions;
                 particleEffects.addSteamBurst(steamPosition);
+                steamHiss.play();
             }
             if(!fireBurning && world.fuel > 0.8f ) {
                 System.out.println("Start the fire");
                 particleEffects.startFire(firePosition);
                 fireBurning = true;
+                fireSound.play();
             }
             if(fireBurning && world.fuel <= 0.5f){
                 System.out.println("Stop the fire");
                 particleEffects.endFire();
                 fireBurning = false;
+                fireSound.stop();
             }
 
+        }
+        if(!gameFinished && world.years >= 1000f){
+            narration = Gdx.audio.newMusic(Gdx.files.internal("sound/outro.mp3"));
+            narration.play();
+            gameFinished = true;
+        }
+        if(!playingGearSound && world.gearsRotating){
+            playingGearSound = true;
+            //gearStart.play();
+            gearSound.play();
+        }
+        if(playingGearSound && !world.gearsRotating){
+            playingGearSound = false;
+            gearSound.stop();
+            gearEnd.play();
         }
 
         particleEffects.update(deltaTime);
@@ -198,7 +237,7 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-        if(!Main.DEBUG) {
+        if(!Main.DEBUG || gameFinished) {
             float cameraDistance = 20f + world.years / 50f;
             float polarAngle = MathUtils.PI / 3;
             if (world.years > 1000) {
@@ -239,6 +278,12 @@ public class GameScreen extends ScreenAdapter {
         world.dispose();
         music.dispose();
         particleEffects.dispose();
+        if(narration != null) {
+            narration.stop();
+            narration.dispose();
+        }
+        steamHiss.dispose();
+        fireSound.dispose();
 
     }
 }

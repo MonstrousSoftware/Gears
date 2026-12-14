@@ -22,8 +22,22 @@ a steam engine to automate the turning.  You need to complete a 1000 turns.
 
 to improve:
 - gears price tuning
-- particle effects
 - graphics performance
 
+
+
+Credits:
+
+Sound effects:
+- ancient gears sound by DragonStudio via Pixabay
+- steam hissing sound by DragonStudio via Pixabay
+- fire crackling sound by MaxHammarBack via Pixabay
+- background music "A place without its soul" by DKFILMS via Pixabay
+
+Font:
+- Google fonts: "Caesar Dressing", "Roboto"
+
+Images:
+- dragon mosaic: The Mosaic of the House of the Dragon, Calabria, Italy
 
 

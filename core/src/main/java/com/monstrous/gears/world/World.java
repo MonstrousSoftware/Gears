@@ -37,6 +37,7 @@ public class World implements Disposable {
     public Populator populator;
     public float engineSpeed;
     public float gameTime;
+    public boolean gearsRotating;
 
     public World(String modelFileName) {
         gameObjects = new Array<>();
@@ -137,6 +138,8 @@ public class World implements Disposable {
         move(deltaTime * engineSpeed);
         float gameTimePassed = populator.zodiacRotator.revolutions - years;
         years = Math.abs(populator.zodiacRotator.revolutions);
+
+        gearsRotating = (gameTimePassed > 0f);
 
         timeToNextSoul -= gameTimePassed;
         if(timeToNextSoul < 0f){
