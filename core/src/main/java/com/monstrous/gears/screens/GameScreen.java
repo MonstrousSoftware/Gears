@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g3d.shaders.DepthShader;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.monstrous.gears.Main;
 import com.monstrous.gears.ParticleEffects;
 import com.monstrous.gears.gui.GUI;
 import com.monstrous.gears.world.*;
@@ -43,6 +44,8 @@ public class GameScreen extends ScreenAdapter {
     private ParticleEffects particleEffects;
     private int steamRevolution;
     private Vector3 steamPosition;
+    private Vector3 firePosition;
+    private boolean fireBurning;
 
 
     static public final int shadowMapSize = 4096;
@@ -135,6 +138,10 @@ public class GameScreen extends ScreenAdapter {
         particleEffects = new ParticleEffects(camera);
         steamRevolution = 0;
         steamPosition = new Vector3(-3.5f, 7f, -15.5f);
+
+        firePosition = new Vector3(-3.5f,1,-13f);
+        fireBurning = false;
+
     }
 
     @Override
@@ -169,7 +176,19 @@ public class GameScreen extends ScreenAdapter {
                 steamRevolution = (int)world.populator.crankRotator.revolutions;
                 particleEffects.addSteamBurst(steamPosition);
             }
+            if(!fireBurning && world.fuel > 0.8f ) {
+                System.out.println("Start the fire");
+                particleEffects.startFire(firePosition);
+                fireBurning = true;
+            }
+            if(fireBurning && world.fuel <= 0.5f){
+                System.out.println("Stop the fire");
+                particleEffects.endFire();
+                fireBurning = false;
+            }
+
         }
+
         particleEffects.update(deltaTime);
         //move(deltaTime);
         time += deltaTime;
@@ -178,21 +197,23 @@ public class GameScreen extends ScreenAdapter {
             refresh();
 
         // animate camera
-        float cameraDistance = 20f + world.years/50f;
-        float polarAngle = MathUtils.PI / 3;
-        if(world.years > 1000){
-            float alpha = Math.min((world.years-1000)/300f, 1.0f);
-            polarAngle =  Math.max((MathUtils.PI / 3) * (1f-alpha), 0.1f);
-            cameraDistance = 40f + 260f*alpha;
+        if(!Main.DEBUG) {
+            float cameraDistance = 20f + world.years / 50f;
+            float polarAngle = MathUtils.PI / 3;
+            if (world.years > 1000) {
+                float alpha = Math.min((world.years - 1000) / 300f, 1.0f);
+                polarAngle = Math.max((MathUtils.PI / 3) * (1f - alpha), 0.1f);
+                cameraDistance = 40f + 260f * alpha;
+            }
+            float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
+            camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
+            float y = camera.position.z;
+            camera.position.z = camera.position.y;
+            camera.position.y = y;
+            camera.up.set(Vector3.Y);
+            camera.lookAt(Vector3.Zero);
+            camera.update();
         }
-        float azimuth = (2f + 0.1f * world.gameTime) * MathUtils.PI / 4;
-        camera.position.setFromSpherical(azimuth, polarAngle).scl(cameraDistance);
-        float y = camera.position.z;
-        camera.position.z = camera.position.y;
-        camera.position.y = y;
-        camera.up.set(Vector3.Y);
-        camera.lookAt(Vector3.Zero);
-        camera.update();
 
         // render
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);

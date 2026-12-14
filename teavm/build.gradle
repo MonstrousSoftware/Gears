@@ -30,6 +30,7 @@ gdxTeaVM {
   assets.from(rootProject.files('assets'))
 
   /// You can add additional classes or packages that need reflection here.
+  // 3d particle effects require a lot of reflection classes
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.batches.BillboardParticleBatch")
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.ParticleEffect")
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.emitters.RegularEmitter")
@@ -39,6 +40,7 @@ gdxTeaVM {
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.ScaleInfluencer")
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.DynamicsInfluencer")
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.influencers.DynamicsModifier")
+  reflection.add("com.badlogic.gdx.graphics.g3d.particles.values.RectangleSpawnShapeValue")
   reflection.add("com.badlogic.gdx.graphics.g3d.particles.renderers.BillboardRenderer")
 
 

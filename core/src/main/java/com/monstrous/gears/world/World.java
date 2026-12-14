@@ -116,13 +116,14 @@ public class World implements Disposable {
 
         // more gears means more load, means more consumption and slower to start/top
         float engineLoad = (float) numGears;
-        if(fuel == 0 || water == 0){
+        if(fuel < 0.1f || water < 0.1f){
             engineSpeed = Math.max(engineSpeed - deltaTime * 0.01f * engineLoad, 0.0f);
         } else {
             engineSpeed = Math.min(engineSpeed + deltaTime * 0.1f * engineLoad, 1.0f);
             fuel -= 0.02f * engineLoad * engineSpeed * deltaTime;
             if(fuel < 0)
                 fuel = 0;
+
             water -= 0.04f* engineLoad * engineSpeed * deltaTime;
             if(water < 0)
                 water = 0;

@@ -144,7 +144,7 @@ public class GUI implements Disposable {
         buttonEngine.addListener(tip);
 
         buttonGears = new TextButton("Buy Gears", skin);
-        gearTip = new TextTooltip("Extra gears make rotations faster. The price varies.", skin);
+        gearTip = new TextTooltip("Extra gears make rotations faster. Prices start from 20 souls.", skin);
         buttonGears.addListener(gearTip);
 
         buttonTurn.addListener(new ChangeListener() {
@@ -203,7 +203,7 @@ public class GUI implements Disposable {
         soulsLabel.setText(world.souls);
         yearsLabel.setText((int) world.years);
         waterLabel.setText((int) world.water);
-        fuelLabel.setText((int) world.fuel);
+        fuelLabel.setText((int)(world.fuel + 0.5f));        // round 0.5 up
         powerLabel.setText((int) (world.engineSpeed * 100));
 
         if(Main.DEBUG)
