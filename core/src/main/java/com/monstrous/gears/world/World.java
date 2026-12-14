@@ -12,7 +12,7 @@ import net.mgsx.gltf.scene3d.scene.Scene;
 import net.mgsx.gltf.scene3d.scene.SceneAsset;
 
 public class World implements Disposable {
-    public static int MAX_GEARS = 8;
+    public static int MAX_GEARS = 7;
 
     public static int COST_WATER = 1;
     public static int COST_FUEL = 10;
@@ -172,7 +172,7 @@ public class World implements Disposable {
     }
 
     public int nextGearCost(){
-        return numGears * COST_GEARS;
+        return numGears * numGears * numGears * COST_GEARS;
     }
 
     public void buyGears(){

@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 public class Populator {
     public static float BASE_RATIO = 0.7f;
     public static float GEAR_DY = 0.3f; // distance between 2 gears on a spindle
-    public static int MAX_SPINDLES = 8;
+    public static int MAX_SPINDLES = 7;
 
     public Rotator crankRotator;
     public Rotator zodiacRotator;
@@ -44,7 +44,7 @@ public class Populator {
 
         for(int i = 0; i <= MAX_SPINDLES; i++)
             addGroundGear(i, world, rotators, ratio );
-        GameObject tg = world.spawnObject("tallGear", new Vector3(1.5f,0,0));
+        GameObject tg = world.spawnObject("tallGear10", new Vector3(1.5f,0,0));
         tallGear = new Rotator(tg, ratio);
         rotators.add(tallGear);
 
@@ -100,7 +100,7 @@ public class Populator {
 
 
         x += 1.5f;
-        ratio = -ratio;
+        ratio = -2*ratio;
         GameObject g1 = world.spawnObject("rod", new Vector3(x,0,0));
         rotators.add(new Rotator(g1, ratio));
         tallGear.gameObject.scene.modelInstance.transform.setTranslation(x, ht+0.25f, 0);

@@ -144,7 +144,7 @@ public class GUI implements Disposable {
         buttonEngine.addListener(tip);
 
         buttonGears = new TextButton("Buy Gears", skin);
-        gearTip = new TextTooltip("Extra gears make rotations faster. Prices start from 20 souls.", skin);
+        gearTip = new TextTooltip("Extra gears make rotations faster. Price start at 20 souls.", skin);
         buttonGears.addListener(gearTip);
 
         buttonTurn.addListener(new ChangeListener() {
@@ -186,6 +186,7 @@ public class GUI implements Disposable {
             public void changed(ChangeEvent event, Actor actor) {
                 buttonSound.play();
                 world.buyGears();
+                gearTip.setActor(new Label("Price is "+world.nextGearCost()+" souls.", skin, "small"));
                 if(world.numGears >= World.MAX_GEARS)
                     rebuild();
             }
