@@ -34,6 +34,7 @@ public class GameScreen extends ScreenAdapter {
     private Cubemap diffuseCubemap;
     private Cubemap environmentCubemap;
     private Cubemap specularCubemap;
+    private Cubemap skyboxCubemap;
     private Texture brdfLUT;
     private float time;
     private SceneSkybox skybox;
@@ -105,10 +106,10 @@ public class GameScreen extends ScreenAdapter {
         IBLBuilder iblBuilder = IBLBuilder.createOutdoor(light);
 //        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
 //            "textures/environment/environment_", ".png", EnvironmentUtil.FACE_NAMES_NEG_POS);
-        environmentCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
+        skyboxCubemap = EnvironmentUtil.createCubemap(new InternalFileHandleResolver(),
             "skybox/26-07-17-18-42-51_", ".jpg", EnvironmentUtil.FACE_NAMES_FULL);
 
-        //environmentCubemap = iblBuilder.buildEnvMap(1024);
+        environmentCubemap = iblBuilder.buildEnvMap(1024);
         diffuseCubemap = iblBuilder.buildIrradianceMap(256);
         specularCubemap = iblBuilder.buildRadianceMap(10);
         iblBuilder.dispose();
@@ -127,7 +128,7 @@ public class GameScreen extends ScreenAdapter {
 
 
         // setup skybox
-        skybox = new SceneSkybox(environmentCubemap);
+        skybox = new SceneSkybox(skyboxCubemap);
         sceneManager.setSkyBox(skybox);
 
         music = Gdx.audio.newMusic(Gdx.files.internal("sound/dkfilms-a-place-without-its-soul-267063.mp3"));
